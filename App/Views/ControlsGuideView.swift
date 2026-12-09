@@ -14,9 +14,9 @@ struct ControlsGuideView: View {
 				}
 
 				VStack(alignment: .leading, spacing: 12) {
-					Text("Touchpad and sticks").font(.headline)
+					Text("触摸板与摇杆").font(.headline)
 					Text("Tap the picture to click the PS5 touchpad, or drag to swipe. When virtual controls are visible, only the upper half is the touchpad: touch open space on either side of the lower half to start a floating stick. L3 and R3 sit diagonally inward from the D-pad and face buttons.")
-					Text("Stream shortcuts").font(.headline)
+					Text("串流快捷键").font(.headline)
 					Text("Tap the top-left corner to reveal the PS button, or the top-right for Settings. Create and Options sit in the lower black bar if there’s room, otherwise at the bottom centre. Tap the bottom-right corner to reveal Frame Generation, then tap again to toggle it. Capture is in the bottom-left corner when enabled.")
 				}
 			}
@@ -24,7 +24,7 @@ struct ControlsGuideView: View {
 			.padding()
 			.frame(maxWidth: .infinity)
 		}
-		.navigationTitle("Controls Guide")
+		.navigationTitle("操作说明")
 		.navigationBarTitleDisplayMode(.inline)
 	}
 }

@@ -60,7 +60,7 @@ final class LANDiscovery {
 			self.context = context
 		} else {
 			context.release()
-			log.error("LAN discovery failed to start")
+			log.error("局域网搜索启动失败")
 		}
 	}
 

@@ -193,14 +193,14 @@ final class ControllerScene: NSObject, SCNSceneRendererDelegate {
 	}
 
 	private func setUpMaterials() {
-		paint(["MainBody", "MainBodyBack", "Touchpad", "LeftShoulder", "RightShoulder",
+		paint(["MainBody", "MainBodyBack", "触摸板", "LeftShoulder", "RightShoulder",
 			"Shoulder_Left_Trigger", "Shoulder_Right_Trigger"], Self.material(Self.shell, roughness: 0.45))
 		paint(["MainBodyFront", "Joystick_Left_Ring", "Joystick_Right_Ring", "B1", "B2", "B3", "B4",
-			"AudioJack", "Charger", "USBPort", "LED3"], Self.material(Self.black, roughness: 0.55))
+			"耳机孔", "充电器", "USBPort", "LED3"], Self.material(Self.black, roughness: 0.55))
 		paint(["LeftThumb", "RightThumb"], Self.material(Self.stick, roughness: 0.75))
-		paint(["Special"], Self.material(Self.black, roughness: 0.2, metalness: 0.3))
+		paint(["特别"], Self.material(Self.black, roughness: 0.2, metalness: 0.3))
 		paint(["B1Button", "B2Button", "B3Button", "B4Button", "DPadUp", "DPadDown", "DPadLeft", "DPadRight",
-			"DPadUpCover", "DPadDownCover", "DPadLeftCover", "DPadRightCover", "Back", "Start"],
+			"DPadUpCover", "DPadDownCover", "DPadLeftCover", "DPadRightCover", "返回", "开始"],
 			Self.material(Self.key, roughness: 0.3))
 		paint(["B1ButtonSymbol", "B2ButtonSymbol", "B3ButtonSymbol", "B4ButtonSymbol", "DPadUpArrow", "DPadDownArrow",
 			"DPadLeftArrow", "DPadRightArrow", "ShareSymbol", "MenuSymbol"], Self.material(Self.symbol, roughness: 0.4))
@@ -228,10 +228,10 @@ final class ControllerScene: NSObject, SCNSceneRendererDelegate {
 			.right: part(["DPadRight", "DPadRightCover", "DPadRightArrow"]),
 			.l1: part(["LeftShoulder"]),
 			.r1: part(["RightShoulder"]),
-			.create: part(["Back", "ShareSymbol"]),
-			.options: part(["Start", "MenuSymbol"]),
-			.ps: part(["Special"]),
-			.touchpad: part(["Touchpad"]),
+			.create: part(["返回", "ShareSymbol"]),
+			.options: part(["开始", "MenuSymbol"]),
+			.ps: part(["特别"]),
+			.touchpad: part(["触摸板"]),
 		]
 		// Sticks tip over from their base, cap and all
 		for (name, cap) in [("LeftThumb", "Joystick_Left_Ring"), ("RightThumb", "Joystick_Right_Ring")] {
@@ -249,7 +249,7 @@ final class ControllerScene: NSObject, SCNSceneRendererDelegate {
 			let hinge = p.nodes.first.map { $0.simdPosition + SIMD3(0, Float(hi.y), 0) } ?? .zero
 			triggerHinges.append(hinge)
 		}
-		touchpadGeometry = geometryNodes("Touchpad").first
+		touchpadGeometry = geometryNodes("触摸板").first
 	}
 
 	/// Fingers on the touchpad, the player lights and rumble ripples

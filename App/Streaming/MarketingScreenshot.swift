@@ -9,10 +9,10 @@ enum MarketingScreenshot {
 
 		var errorDescription: String? {
 			switch self {
-			case .streamUnavailable: "Resume the stream and try again."
-			case .noFrame: "No video frame is ready. Try again while the stream is playing."
-			case .renderFailed: "Couldn't render the stream and controls."
-			case .encodingFailed: "The screenshot couldn't be converted to PNG."
+			case .streamUnavailable: "恢复串流后再试一次。"
+			case .noFrame: "还没有画面，等串流播放时再试。"
+			case .renderFailed: "无法渲染画面和按键。"
+			case .encodingFailed: "截图无法转换成 PNG。"
 			}
 		}
 	}

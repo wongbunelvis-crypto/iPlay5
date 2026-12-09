@@ -61,7 +61,7 @@ struct GyroStick {
 		}
 		lastTimestamp = timestamp
 
-		// "Local space" as in Steam Input and GyroWiki: turning (yaw, gyro.y) and tilting
+		// "本地空间" as in Steam Input and GyroWiki: turning (yaw, gyro.y) and tilting
 		// like a steering wheel (roll, gyro.z) both look left and right. Positive yaw
 		// turns left, positive roll tips the top left, positive pitch (gyro.x) tips the
 		// top away from you.

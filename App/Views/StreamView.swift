@@ -195,7 +195,7 @@ struct StreamView: View {
 		.onChange(of: phone.isHot) { _, hot in
 			if hot, effectiveSettings.fps > 30 { flashHeatWarning() }
 		}
-		// From the menu, the FG corner or an "Optimise connection" suggestion
+		// From the menu, the FG corner or an "优化连接" suggestion
 		.onChange(of: effectiveSettings) { _, new in session?.apply(new) }
 		.onChange(of: scenePhase) { _, phase in
 			if phase == .active { refreshControllerPresence() }
@@ -210,14 +210,14 @@ struct StreamView: View {
 			guard isSavingScreenshot else { return }
 			await saveMarketingScreenshot()
 		}
-		.alert("Marketing Screenshot", isPresented: $showScreenshotResult) {
-			Button("OK", role: .cancel) {}
+		.alert("宣传截图", isPresented: $showScreenshotResult) {
+			Button("好", role: .cancel) {}
 		} message: {
 			Text(screenshotMessage ?? "")
 		}
-		.alert("Use Home as the PS button?", isPresented: $showHomeButtonPrompt) {
-			Button("Open Settings") { HomeButtonSetting.openSettings() }
-			Button("Not Now", role: .cancel) {}
+		.alert("用 Home 键当 PS 键？", isPresented: $showHomeButtonPrompt) {
+			Button("打开设置") { HomeButtonSetting.openSettings() }
+			Button("以后再说", role: .cancel) {}
 		} message: {
 			Text("iOS opens its Game Overlay when you press your controller's Home button. To open the PS5 menu instead, change the controller's Home button setting so apps can use it. You can find this again in Settings › Controller.")
 		}
@@ -358,7 +358,7 @@ struct StreamView: View {
 			log.notice("Auto bitrate: using \(learned) Mbps learned for this network")
 		}
 		let remote = remote
-		if remote { log.notice("Console isn't on the local network, using its remote address") }
+		if remote { log.notice("主机不在同一个网络，改用外网地址") }
 		let session = StreamSession(console: (storedConsole ?? console).dialing(remote: remote), settings: settings)
 		if let orientation = interfaceOrientation {
 			session.input.interfaceOrientation = orientation
@@ -388,7 +388,7 @@ struct StreamView: View {
 
 	/// On a foldable, streaming only happens on the inner screen: we wait for the
 	/// unfold before connecting, and pause if it's folded mid-session.
-	/// Normal iPhones are never "folded". iPhones play in landscape, while an
+	/// Normal iPhones are never "已折叠". iPhones play in landscape, while an
 	/// iPad plays in any window shape (portrait, Split View, Stage Manager).
 	private func updateFolded(_ size: CGSize) {
 		guard size.width > 0, size.height > 0 else { return }
@@ -472,8 +472,8 @@ struct StreamView: View {
 	private var settingsHint: some View {
 		// Smaller iPhones don't have room for the full wording on both sides
 		ViewThatFits(in: .horizontal) {
-			settingsHintRow(ps: "Tap this corner for the PS button", settings: "Tap this corner for settings")
-			settingsHintRow(ps: "PS button", settings: "Settings")
+			settingsHintRow(ps: "点这个角按 PS 键", settings: "点这个角打开设置")
+			settingsHintRow(ps: "PS 键", settings: "设置")
 		}
 		.foregroundStyle(.white)
 		.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -536,7 +536,7 @@ struct StreamView: View {
 	private func frameGenButton(_ session: StreamSession, compact: Bool, pinned: Bool = false) -> some View {
 		let on = settingsStore.settings.frameGeneration
 		let visible = pinned || showFGButton
-		let (text, colour): (String, Color) = on ? ("FG on", .green.opacity(0.85)) : ("FG off", .black.opacity(0.45))
+		let (text, colour): (String, Color) = on ? ("帧生成 开", .green.opacity(0.85)) : ("帧生成 关", .black.opacity(0.45))
 		let badge = Text(text)
 			.font(.caption.weight(.bold))
 			.foregroundStyle(.white)
@@ -561,7 +561,7 @@ struct StreamView: View {
 			if showSettingsHint && showFGButton && !pinned {
 				// Lay out the hint beside a placeholder the same size as the actual badge.
 				HStack(spacing: 10) {
-					hintLabel("Tap here for frame generation")
+					hintLabel("点这里开帧生成")
 					Image(systemName: "arrow.right")
 						.font(.title3.weight(.bold))
 						.accessibilityHidden(true)
@@ -606,7 +606,7 @@ struct StreamView: View {
 			.contentShape(Rectangle())
 		}
 		.buttonStyle(.plain)
-		.accessibilityLabel("Save the last few seconds of frames")
+		.accessibilityLabel("保存最近几秒的画面")
 		.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
 		.ignoresSafeArea()
 	}
@@ -631,7 +631,7 @@ struct StreamView: View {
 				.contentShape(Rectangle())
 		}
 		.buttonStyle(.plain)
-		.accessibilityLabel(session.micMuted ? "Unmute microphone" : "Mute microphone")
+		.accessibilityLabel(session.micMuted ? "取消静音" : "麦克风静音")
 		.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
 		.ignoresSafeArea()
 	}
@@ -686,9 +686,9 @@ struct StreamView: View {
 				.tint(.white)
 			VStack(alignment: .leading, spacing: 2) {
 				Text("Checking the connection… \(check.secondsLeft) s").font(.subheadline.weight(.semibold))
-				Text("Keep playing, ideally something busy").font(.caption).foregroundStyle(.white.opacity(0.7))
+				Text("让画面继续动，最好是有大量运动的内容").font(.caption).foregroundStyle(.white.opacity(0.7))
 			}
-			Button("Cancel") { session.dismissConnectionCheck() }
+			Button("取消") { session.dismissConnectionCheck() }
 				.font(.subheadline.weight(.semibold))
 				.buttonStyle(.bordered)
 				.tint(.white)
@@ -726,18 +726,18 @@ struct StreamView: View {
 						settingsBinding.wrappedValue = settings
 					}
 					.buttonStyle(.borderedProminent)
-					Button("Keep current") { session.dismissConnectionCheck() }
+					Button("保持当前") { session.dismissConnectionCheck() }
 						.buttonStyle(.bordered)
 				} else {
-					Button("OK") { session.dismissConnectionCheck() }
+					Button("好") { session.dismissConnectionCheck() }
 						.buttonStyle(.borderedProminent)
 				}
 				Spacer()
-				Button("Check again") { session.startConnectionCheck() }
+				Button("重新检查") { session.startConnectionCheck() }
 					.buttonStyle(.bordered)
 			}
 			if result.bitrateMbps != nil || result.networkSmoothing != nil {
-				Text("Applying reconnects the stream.").font(.caption).foregroundStyle(.secondary)
+				Text("应用后会重新连接串流。").font(.caption).foregroundStyle(.secondary)
 			}
 		}
 		.padding(16)
@@ -790,7 +790,7 @@ struct StreamView: View {
 			VStack(spacing: 12) {
 				ProgressView().controlSize(.large)
 				Text("Connecting to \(console.name)…").foregroundStyle(.secondary)
-				Button { dismiss() } label: { gamepadLabel("Cancel", gamepad.cancelSymbol) }.buttonStyle(.bordered)
+				Button { dismiss() } label: { gamepadLabel("取消", gamepad.cancelSymbol) }.buttonStyle(.bordered)
 			}
 		case .streaming where session.goingToSleep, .consoleAsleep:
 			VStack(spacing: 12) {
@@ -810,14 +810,14 @@ struct StreamView: View {
 			}
 		case .needsPIN(let incorrect):
 			VStack(spacing: 12) {
-				Text(incorrect ? "Incorrect PIN, try again" : "Enter your Remote Play PIN").font(.headline)
-				SecureField("PIN", text: $pin)
+				Text(incorrect ? "配对码不对，请重试" : "输入远程游玩配对码").font(.headline)
+				SecureField("配对码", text: $pin)
 					.keyboardType(.numberPad)
 					.textFieldStyle(.roundedBorder)
 					.frame(width: 200)
 				HStack {
-					Button { dismiss() } label: { gamepadLabel("Cancel", gamepad.cancelSymbol) }.buttonStyle(.bordered)
-					Button("OK") {
+					Button { dismiss() } label: { gamepadLabel("取消", gamepad.cancelSymbol) }.buttonStyle(.bordered)
+					Button("好") {
 						session.submitPIN(pin)
 						pin = ""
 					}
@@ -829,20 +829,20 @@ struct StreamView: View {
 		case .reconnecting(let attempt):
 			VStack(spacing: 12) {
 				ProgressView().controlSize(.large)
-				Text("Connection lost. Reconnecting…").font(.headline)
+				Text("连接中断，正在重连…").font(.headline)
 				Text("Attempt \(attempt) of \(StreamSession.maxReconnectAttempts)").foregroundStyle(.secondary)
-				Button { dismiss() } label: { gamepadLabel("Cancel", gamepad.cancelSymbol) }.buttonStyle(.bordered)
+				Button { dismiss() } label: { gamepadLabel("取消", gamepad.cancelSymbol) }.buttonStyle(.bordered)
 			}
 			.padding(24)
 			.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
 		case .applyingSettings(let attempt):
 			VStack(spacing: 12) {
 				ProgressView().controlSize(.large)
-				Text("Reconnecting with new settings…").font(.headline)
+				Text("正在用新设置重连…").font(.headline)
 				if attempt > 1 {
 					Text("\(console.name) isn't ready yet. Attempt \(attempt)").foregroundStyle(.secondary)
 				}
-				Button { dismiss() } label: { gamepadLabel("Cancel", gamepad.cancelSymbol) }.buttonStyle(.bordered)
+				Button { dismiss() } label: { gamepadLabel("取消", gamepad.cancelSymbol) }.buttonStyle(.bordered)
 			}
 			.padding(24)
 			.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
@@ -852,11 +852,11 @@ struct StreamView: View {
 					Image(systemName: "exclamationmark.triangle.fill").font(.largeTitle).foregroundStyle(.yellow)
 					Text(error).multilineTextAlignment(.center).frame(maxWidth: 420)
 				} else {
-					Text("Disconnected")
+					Text("已断开")
 				}
 				HStack {
-					Button { dismiss() } label: { gamepadLabel("Close", gamepad.cancelSymbol) }.buttonStyle(.bordered)
-					Button { session.reconnect() } label: { gamepadLabel("Reconnect", gamepad.confirmSymbol) }
+					Button { dismiss() } label: { gamepadLabel("关闭", gamepad.cancelSymbol) }.buttonStyle(.bordered)
+					Button { session.reconnect() } label: { gamepadLabel("重新连接", gamepad.confirmSymbol) }
 						.buttonStyle(.borderedProminent)
 				}
 			}
@@ -883,7 +883,7 @@ struct StreamView: View {
 			Color.black.opacity(0.85).ignoresSafeArea()
 			VStack(spacing: 8) {
 				Image(systemName: "gamecontroller.fill").font(.largeTitle)
-				Text("No controller connected").font(.title2.bold())
+				Text("没有连接手柄").font(.title2.bold())
 				Text("Turn on your controller or pair it in Settings › Bluetooth, and \(console.name) connects as soon as it's found. You can also play with virtual controls or connect without controls.")
 					.multilineTextAlignment(.center)
 					.foregroundStyle(.secondary)
@@ -900,9 +900,9 @@ struct StreamView: View {
 
 	@ViewBuilder
 	private var controllerChoices: some View {
-		Button("Use virtual controls") { continueWithoutPhysicalController(.auto) }.buttonStyle(.borderedProminent)
-		Button("Connect without controls") { continueWithoutPhysicalController(.never) }.buttonStyle(.bordered)
-		Button("Cancel", role: .cancel) { dismiss() }.buttonStyle(.bordered)
+		Button("使用虚拟按键") { continueWithoutPhysicalController(.auto) }.buttonStyle(.borderedProminent)
+		Button("不接手柄直接连") { continueWithoutPhysicalController(.never) }.buttonStyle(.bordered)
+		Button("取消", role: .cancel) { dismiss() }.buttonStyle(.bordered)
 	}
 
 	private var rotateOverlay: some View {
@@ -910,10 +910,10 @@ struct StreamView: View {
 			Color.black.opacity(0.85).ignoresSafeArea()
 			VStack(spacing: 8) {
 				Image(systemName: "rotate.right").font(.largeTitle)
-				Text("Turn your phone sideways").font(.title2.bold())
+				Text("把手机横过来").font(.title2.bold())
 				Text(session == nil ? "\(console.name) connects once you're in landscape." : "Turn to landscape to keep playing.")
 					.foregroundStyle(.secondary)
-				Button(session == nil ? "Cancel" : "Disconnect") { dismiss() }.buttonStyle(.bordered).padding(.top, 8)
+				Button(session == nil ? "取消" : "断开") { dismiss() }.buttonStyle(.bordered).padding(.top, 8)
 			}
 		}
 	}
@@ -924,11 +924,11 @@ struct StreamView: View {
 			VStack(spacing: 8) {
 				Image(systemName: "rectangle.portrait.and.arrow.forward").font(.largeTitle)
 				if session == nil {
-					Text("Open your phone to play").font(.title2.bold())
+					Text("打开手机开始玩").font(.title2.bold())
 					Text("\(console.name) connects as soon as you unfold.").foregroundStyle(.secondary)
 					HStack {
-						Button("Cancel") { dismiss() }.buttonStyle(.bordered)
-						Button("Play here anyway") {
+						Button("取消") { dismiss() }.buttonStyle(.bordered)
+						Button("仍然在这里玩") {
 							log.notice("Play here anyway at \(Int(windowSize.width), privacy: .public)x\(Int(windowSize.height), privacy: .public)pt")
 							playHereAnyway = true
 							update()
@@ -937,9 +937,9 @@ struct StreamView: View {
 					}
 					.padding(.top, 8)
 				} else {
-					Text("Paused").font(.title2.bold())
-					Text("Unfold to keep playing.").foregroundStyle(.secondary)
-					Button("Disconnect") { dismiss() }.buttonStyle(.bordered).padding(.top, 8)
+					Text("已暂停").font(.title2.bold())
+					Text("展开继续玩。").foregroundStyle(.secondary)
+					Button("断开") { dismiss() }.buttonStyle(.bordered).padding(.top, 8)
 				}
 			}
 		}
@@ -951,20 +951,20 @@ struct StreamView: View {
 		return NavigationStack {
 			Form {
 				Section {
-					Button("Resume") { showMenu = false }
+					Button("继续") { showMenu = false }
 					if wantsVirtualControls, let status = session?.captureStatus {
 						Text(status).foregroundStyle(.secondary)
 					}
 					if let session, session.micActive {
-						Button(session.micMuted ? "Unmute microphone" : "Mute microphone") {
+						Button(session.micMuted ? "取消静音" : "麦克风静音") {
 							session.toggleMicMuted()
 						}
 					}
-					Button("Put console in rest mode") {
+					Button("让主机待机") {
 						session?.putConsoleToSleep()
 						showMenu = false
 					}
-					Button("Disconnect", role: .destructive) {
+					Button("断开", role: .destructive) {
 						showMenu = false
 						dismiss()
 					}
@@ -973,22 +973,22 @@ struct StreamView: View {
 					LabeledContent {
 						Text(phone.batteryText)
 					} label: {
-						Label("Battery", systemImage: phone.batterySymbol)
+						Label("电量", systemImage: phone.batterySymbol)
 					}
 					LabeledContent {
 						Text(phone.thermalText).foregroundStyle(phone.isHot ? .orange : .secondary)
 					} label: {
-						Label("Temperature", systemImage: "thermometer.medium")
+						Label("温度", systemImage: "thermometer.medium")
 					}
 					if phone.isHot && settings.wrappedValue.fps > 30 {
-						Button("Switch to 30 fps to cool down") { settings.wrappedValue.fps = 30 }
+						Button("切到 30 帧降温") { settings.wrappedValue.fps = 30 }
 					}
 				} header: {
-					Text(DeviceLayout.isPad ? "iPad" : "Phone")
+					Text(DeviceLayout.isPad ? "iPad" : "手机")
 				}
 				Section {
 					if session?.connectionCheck != nil {
-						Button("Stop the connection check", role: .destructive) {
+						Button("停止连接检测", role: .destructive) {
 							session?.dismissConnectionCheck()
 						}
 					} else {
@@ -996,33 +996,33 @@ struct StreamView: View {
 							session?.startConnectionCheck()
 							showMenu = false
 						} label: {
-							Label("Optimise connection", systemImage: "wifi")
+							Label("优化连接", systemImage: "wifi")
 						}
 						.disabled(session?.state != .streaming)
 					}
 				} header: {
-					Text("Connection")
+					Text("连接")
 				} footer: {
 					Text("Watches the next \(ConnectionCheck.duration) seconds of the stream for lost video, then suggests a bitrate (and network smoothing) you can apply with one tap. Play something with plenty of movement while it checks, since the PS5 sends much less on menus and quiet scenes.")
 				}
 
 				if let sessionControlsMode, sessionControlsMode != settingsStore.settings.virtualControls {
 					Section {
-						LabeledContent("Virtual controls this session", value: sessionControlsMode.label)
-						Button("Use saved virtual controls setting") { self.sessionControlsMode = nil }
+						LabeledContent("本次串流的虚拟按键", value: sessionControlsMode.label)
+						Button("用已保存的虚拟按键设置") { self.sessionControlsMode = nil }
 					}
 				}
 				StreamSettingsForm(settings: settings, customConsoleName: customName,
-					bitrateTitle: baseSettings.autoBitrate && bitrateKey != nil ? "Bitrate on this network" : nil,
+					bitrateTitle: baseSettings.autoBitrate && bitrateKey != nil ? "当前网络的码率" : nil,
 					showsControllerTest: true, onControllerTest: { [session] in session?.lendController($0) })
 				Section {
-					Toggle("Marketing screenshot mode", isOn: $marketingScreenshotMode)
+					Toggle("宣传截图模式", isOn: $marketingScreenshotMode)
 					Button {
 						marketingScreenshotMode = true
 						screenshotRequested = true
 						showMenu = false
 					} label: {
-						Label("Save screenshot", systemImage: "camera")
+						Label("保存截图", systemImage: "camera")
 					}
 					.disabled(!canCaptureStream || isSavingScreenshot)
 				} footer: {
@@ -1154,7 +1154,7 @@ private struct StatsOverlay: View {
 
 	private func appendCheck(_ items: inout [Item]) {
 		guard let checkSecondsLeft else { return }
-		items.append(Item(label: "checking", value: "\(checkSecondsLeft)s", warn: true))
+		items.append(Item(label: "检查中", value: "\(checkSecondsLeft)s", warn: true))
 	}
 
 	/// Related values share a cell with short labels so the advanced stats stay
@@ -1294,8 +1294,8 @@ private struct KeyboardOverlay: View {
 				.onSubmit { onSubmit(text) }
 				.frame(maxWidth: 520)
 			HStack {
-				Button("Cancel", action: onCancel).buttonStyle(.bordered)
-				Button("Send") { onSubmit(text) }.buttonStyle(.borderedProminent)
+				Button("取消", action: onCancel).buttonStyle(.bordered)
+				Button("发送") { onSubmit(text) }.buttonStyle(.borderedProminent)
 			}
 		}
 		.padding(20)

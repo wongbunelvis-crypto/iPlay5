@@ -223,7 +223,7 @@ final class FrameGenerator: FrameInterpolator {
 		}
 		current ^= 1
 		var params = t.params
-		encoder.label = "Frame gen: shrink"
+		encoder.label = "帧生成：压缩"
 		encoder.setBytes(&params, length: MemoryLayout<FGParams>.stride, index: 0)
 		dispatch(encoder, reduce4, [luma, t.quarter[current]], t.quarter[current])
 		dispatch(encoder, gradient, [t.quarter[current], t.gradients[current]], t.gradients[current])
@@ -243,7 +243,7 @@ final class FrameGenerator: FrameInterpolator {
 		guard let t = textures, let encoder = commandBuffer.makeComputeCommandEncoder() else { return }
 		let prev = current ^ 1
 		var params = t.params
-		encoder.label = "Frame gen: interpolate"
+		encoder.label = "帧生成：插帧"
 		encoder.setBytes(&params, length: MemoryLayout<FGParams>.stride, index: 0)
 		let field = t.smoothFields[fieldIndex]
 		let priorField = t.smoothFields[fieldIndex ^ 1]

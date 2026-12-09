@@ -20,9 +20,9 @@ struct StreamSettingsForm: View {
 		VideoSettingsSection(settings: $settings, customConsoleName: customConsoleName, bitrateTitle: bitrateTitle)
 
 		Section {
-			Toggle("Auto bitrate", isOn: $settings.autoBitrate)
+			Toggle("自动码率", isOn: $settings.autoBitrate)
 			if settings.autoBitrate && !bitrateMemory.entries.isEmpty {
-				Button("Forget learned bitrates", role: .destructive) { bitrateMemory.forgetAll() }
+				Button("清除已记住的码率", role: .destructive) { bitrateMemory.forgetAll() }
 			}
 		} footer: {
 			Text("Remembers the bitrate that works for each console on each Wi-Fi network, so you don't have to keep tuning it. A new network starts at the starting bitrate above. It never changes mid-game.")
@@ -30,22 +30,22 @@ struct StreamSettingsForm: View {
 		}
 
 		Section {
-			SettingsLink(title: "Display", systemImage: "tv", summary: settings.displaySummary) {
+			SettingsLink(title: "显示", systemImage: "tv", summary: settings.displaySummary) {
 				DisplaySettingsPage(settings: $settings)
 			}
-			SettingsLink(title: "Controller", systemImage: "gamecontroller", summary: settings.controllerSummary) {
+			SettingsLink(title: "手柄", systemImage: "gamecontroller", summary: settings.controllerSummary) {
 				ControllerSettingsPage(settings: $settings, showsControllerTest: showsControllerTest, onControllerTest: onControllerTest)
 			}
-			SettingsLink(title: "Virtual controls", systemImage: "hand.tap", summary: settings.virtualControlsSummary) {
+			SettingsLink(title: "虚拟按键", systemImage: "hand.tap", summary: settings.virtualControlsSummary) {
 				VirtualControlsSettingsPage(settings: $settings)
 			}
-			SettingsLink(title: "Audio", systemImage: "mic", summary: settings.microphone ? "Microphone on" : "Microphone off") {
+			SettingsLink(title: "音频", systemImage: "mic", summary: settings.microphone ? "麦克风开" : "麦克风关") {
 				AudioSettingsPage(settings: $settings)
 			}
-			SettingsLink(title: "Network", systemImage: "wifi", summary: settings.networkSummary) {
+			SettingsLink(title: "网络", systemImage: "wifi", summary: settings.networkSummary) {
 				NetworkSettingsPage(settings: $settings, customConsoleName: customConsoleName)
 			}
-			SettingsLink(title: "Debug", systemImage: "ant", summary: settings.frameCapture ? "Frame capture on" : "Off") {
+			SettingsLink(title: "调试", systemImage: "ant", summary: settings.frameCapture ? "截帧已开" : "Off") {
 				DebugSettingsPage(settings: $settings)
 			}
 		}
@@ -65,7 +65,7 @@ private extension StreamSettings {
 			displayMode.label,
 			upscaling.label,
 			hasHighRefresh ? (highRefreshDisplay ? "120 Hz" : "60 Hz") : nil,
-			frameGeneration ? "Frame gen" : nil,
+			frameGeneration ? "帧生成" : nil,
 			statsMode == .off ? nil : "\(statsMode.label) stats",
 		])
 	}
@@ -73,14 +73,14 @@ private extension StreamSettings {
 	var controllerSummary: String {
 		let gyro: String? = switch gyroAim {
 		case .off: nil
-		case .always: "Gyro aim always"
-		case .holdingL2: "Gyro aim on L2"
-		case .holdingR1: "Gyro aim on R1"
+		case .always: "体感瞄准：始终"
+		case .holdingL2: "体感瞄准：按 L2"
+		case .holdingR1: "体感瞄准：按 R1"
 		}
 		return Self.summary([
-			rumble ? "Rumble on" : "Rumble off",
+			rumble ? "震动开" : "震动关",
 			gyro,
-			selectIsTouchpad ? "Select is touchpad" : nil,
+			selectIsTouchpad ? "Select 当作触摸板" : nil,
 		])
 	}
 
@@ -90,13 +90,13 @@ private extension StreamSettings {
 			virtualControls.label,
 			controlsSize.label,
 			"\(Int((controlsOpacity * 100).rounded()))%",
-			fixedSticks ? "Fixed sticks" : nil,
+			fixedSticks ? "固定摇杆" : nil,
 		])
 	}
 
 	var networkSummary: String {
 		Self.summary([
-			networkSmoothing ? "Smoothing on" : "Smoothing off",
+			networkSmoothing ? "平滑开" : "平滑关",
 			takionV20 ? "Takion v20" : nil,
 		])
 	}
@@ -171,7 +171,7 @@ private struct DisplaySettingsPage: View {
 	var body: some View {
 		Form {
 			Section {
-				Picker("Picture", selection: $settings.displayMode) {
+				Picker("画面", selection: $settings.displayMode) {
 					ForEach(DisplayMode.allCases) { Text($0.label).tag($0) }
 				}
 			} footer: {
@@ -179,7 +179,7 @@ private struct DisplaySettingsPage: View {
 			}
 
 			Section {
-				Picker("Upscaling", selection: upscalingSelection) {
+				Picker("超分辨率", selection: upscalingSelection) {
 					ForEach(UpscalingMode.allCases.filter { !$0.usesMetalFX || MetalRenderer.supportsMetalFX }) {
 						Text($0.label).tag($0)
 					}
@@ -194,9 +194,9 @@ private struct DisplaySettingsPage: View {
 				if UIScreen.main.maximumFramesPerSecond > 60 {
 					Toggle("120 Hz screen", isOn: $settings.highRefreshDisplay)
 				}
-				Toggle("Frame generation", isOn: $settings.frameGeneration)
+				Toggle("帧生成", isOn: $settings.frameGeneration)
 			} header: {
-				Text("Smoothness")
+				Text("平滑度")
 			} footer: {
 				if UIScreen.main.maximumFramesPerSecond > 60 {
 					Text("120 Hz screen gets each frame on screen sooner, for a little more battery.")
@@ -205,14 +205,14 @@ private struct DisplaySettingsPage: View {
 			}
 
 			Section {
-				Picker("Stats", selection: $settings.statsMode) {
+				Picker("状态信息", selection: $settings.statsMode) {
 					ForEach(StatsMode.allCases) { Text($0.label).tag($0) }
 				}
 			} footer: {
-				Text("Stats sit in the black bar above the picture. Simple shows the essentials, Advanced shows everything.")
+				Text("状态信息显示在画面上方的黑条里。简明显示要点，高级显示全部。")
 			}
 		}
-		.settingsPage("Display")
+		.settingsPage("显示")
 	}
 }
 
@@ -227,45 +227,45 @@ private struct ControllerSettingsPage: View {
 		Form {
 			Section {
 				NavigationLink { ControlsGuideView() } label: {
-					Label("Controls Guide", systemImage: "book")
+					Label("操作说明", systemImage: "book")
 				}
 				if showsControllerTest {
 					ControllerTestLink(onActiveChange: onControllerTest) {
-						Label("Controller Test", systemImage: "dot.radiowaves.left.and.right")
+						Label("手柄测试", systemImage: "dot.radiowaves.left.and.right")
 					}
 				}
 			} footer: {
-				Text("Hold Select + Start for a second during a stream to open the menu.")
+				Text("串流时长按 Select + Start 一秒就能开菜单。")
 			}
 
 			Section {
-				Toggle("Rumble", isOn: $settings.rumble)
-				Picker("Controller vibration", selection: $settings.controllerVibration) {
+				Toggle("震动", isOn: $settings.rumble)
+				Picker("手柄震动强度", selection: $settings.controllerVibration) {
 					ForEach(ControllerVibration.allCases) { Text($0.label).tag($0) }
 				}
 				.disabled(!settings.rumble)
-				LabeledSlider(title: "Rumble updates", value: $settings.controllerRumbleRate, range: 10...100, step: 5,
-					valueText: settings.controllerRumbleRate >= 100 ? "Unlimited" : "\(Int(settings.controllerRumbleRate)) per second")
+				LabeledSlider(title: "震动刷新率", value: $settings.controllerRumbleRate, range: 10...100, step: 5,
+					valueText: settings.controllerRumbleRate >= 100 ? "不限" : "\(Int(settings.controllerRumbleRate)) per second")
 					.disabled(!settings.rumble)
-				Toggle("Rumble compatibility mode", isOn: $settings.rumbleCompatibility)
+				Toggle("震动兼容模式", isOn: $settings.rumbleCompatibility)
 					.disabled(!settings.rumble)
-				LabeledSlider(title: "Faint haptics cutoff", value: $settings.hapticsCutoff, range: 0...10, step: 0.5,
+				LabeledSlider(title: "轻微触觉过滤", value: $settings.hapticsCutoff, range: 0...10, step: 0.5,
 					valueText: settings.hapticsCutoff <= 0 ? "Off" : "\(settings.hapticsCutoff.formatted(.number.precision(.fractionLength(0...1))))%")
 					.disabled(!settings.rumble)
 				// iPads have no vibration motor
 				if Self.deviceHasHaptics {
-					Picker("Phone haptics", selection: $settings.phoneHaptics) {
+					Picker("手机震动", selection: $settings.phoneHaptics) {
 						ForEach(PhoneHaptics.allCases) { Text($0.label).tag($0) }
 					}
 					.disabled(!settings.rumble)
 				}
 			} header: {
-				Text("Vibration")
+				Text("震动")
 			} footer: {
 				if Self.deviceHasHaptics {
 					Text("Rumble turns all vibration on or off. Controller vibration sets how strongly a controller's motors play it. Phone haptics sets how strongly the phone itself vibrates, which it does with virtual controls or a controller that has no motors (like a Backbone).")
 				} else {
-					Text("Rumble turns controller vibration on or off. Controller vibration sets how strongly the controller's motors play it.")
+					Text("震动开关决定手柄震不震；手柄震动强度决定马达力度。")
 				}
 				Text("Rumble updates limits how often vibration changes are sent to a wireless controller. They share its Bluetooth connection with your button presses, so too many can make the controls stop responding for a moment during heavy vibration. Lower it if that happens, raise it if vibration feels less detailed.")
 				Text("Rumble compatibility mode drives both grips together as one motor and keeps it running instead of stopping and starting it. Try it if your controls still freeze during vibration. Left and right rumble feel the same with it on.")
@@ -273,20 +273,20 @@ private struct ControllerSettingsPage: View {
 			}
 
 			Section {
-				Toggle("\(DeviceLayout.isPad ? "iPad" : "Phone") gyro for motion controls", isOn: $settings.phoneMotion)
+				Toggle("\(DeviceLayout.isPad ? "iPad" : "手机") gyro for motion controls", isOn: $settings.phoneMotion)
 				SettingsLink(title: "Gyro aiming", systemImage: "scope", value: settings.gyroAim.label) {
 					GyroAimSettingsPage(settings: $settings)
 				}
 			} header: {
-				Text("Motion")
+				Text("体感")
 			} footer: {
 				Text("Controllers with a gyro (DualSense, DualShock 4, GameSir G8+ in its iOS mode) send their own motion. The \(DeviceLayout.deviceNoun)'s gyro covers virtual controls and controllers without motion sensors, like a Backbone.")
 			}
 
 			Section {
-				Toggle("Select button is touchpad click", isOn: $settings.selectIsTouchpad)
+				Toggle("Select 键当作触摸板点击", isOn: $settings.selectIsTouchpad)
 				if HomeButtonSetting.isSupported {
-					Button("Home Button Settings") { HomeButtonSetting.openSettings() }
+					Button("Home 键设置") { HomeButtonSetting.openSettings() }
 				}
 			} header: {
 				Text("Buttons")
@@ -296,7 +296,7 @@ private struct ControllerSettingsPage: View {
 				}
 			}
 		}
-		.settingsPage("Controller")
+		.settingsPage("手柄")
 	}
 }
 
@@ -316,41 +316,41 @@ private struct GyroAimSettingsPage: View {
 
 			if settings.gyroAim != .off {
 				Section {
-					Picker("Look left/right by", selection: $settings.gyroAimTurning) {
+					Picker("左右转向方式", selection: $settings.gyroAimTurning) {
 						ForEach(GyroAimTurning.allCases) { Text($0.label).tag($0) }
 					}
-					LabeledSlider(title: "Gyro sensitivity", value: $settings.gyroAimSensitivity, range: 0.25...3, step: 0.05,
+					LabeledSlider(title: "体感灵敏度", value: $settings.gyroAimSensitivity, range: 0.25...3, step: 0.05,
 						valueText: multiplier(settings.gyroAimSensitivity))
-					LabeledSlider(title: "Up/down speed", value: $settings.gyroAimVerticalScale, range: 0.5...3, step: 0.05,
+					LabeledSlider(title: "上下速度", value: $settings.gyroAimVerticalScale, range: 0.5...3, step: 0.05,
 						valueText: multiplier(settings.gyroAimVerticalScale))
-					Toggle("Invert gyro up/down", isOn: $settings.gyroAimInvertY)
+					Toggle("反转体感上下", isOn: $settings.gyroAimInvertY)
 				} header: {
-					Text("Aiming")
+					Text("瞄准")
 				} footer: {
 					Text("Tilt like a steering wheel or turn left and right to look around (Look left/right by picks which), and tip the top towards or away from you to look up and down.")
-					Text("Up/down speed makes looking up and down faster than left and right, as most games turn slower vertically.")
+					Text("上下速度让上下转视角比左右快，因为多数游戏上下转得慢。")
 				}
 
 				Section {
-					LabeledSlider(title: "Game dead zone", value: $settings.gyroAimDeadzone, range: 0...0.4, step: 0.01,
+					LabeledSlider(title: "游戏死区", value: $settings.gyroAimDeadzone, range: 0...0.4, step: 0.01,
 						valueText: "\(Int((settings.gyroAimDeadzone * 100).rounded()))%")
-					Toggle("Dead zone per direction", isOn: $settings.gyroAimPerAxisDeadzone)
+					Toggle("分方向死区", isOn: $settings.gyroAimPerAxisDeadzone)
 				} header: {
-					Text("Match the game")
+					Text("跟随游戏")
 				} footer: {
 					Text("Game dead zone is how much stick movement the game ignores. Raise it until small, slow movements move the camera, and lower it if the camera creeps when you're nearly still.")
 					Text("Dead zone per direction pushes left/right and up/down past the dead zone separately, so the small part of a diagonal correction isn't lost. Try it if slight up/down adjustments get ignored while moving sideways, or the other way round.")
 				}
 
 				Section {
-					LabeledSlider(title: "Fine aim boost", value: $settings.gyroAimResponseCurve, range: 1...3, step: 0.1,
+					LabeledSlider(title: "微调增强", value: $settings.gyroAimResponseCurve, range: 1...3, step: 0.1,
 						valueText: settings.gyroAimResponseCurve.formatted(.number.precision(.fractionLength(1))))
 				} footer: {
 					Text("Undoes games slowing down small stick movements. Raise it if small corrections feel sluggish, lower it if they overshoot. 1 turns it off.")
 				}
 			}
 		}
-		.settingsPage("Gyro Aiming")
+		.settingsPage("体感瞄准")
 	}
 }
 
@@ -361,24 +361,24 @@ private struct VirtualControlsSettingsPage: View {
 	var body: some View {
 		Form {
 			Section {
-				Picker("Show", selection: $settings.virtualControls) {
+				Picker("显示", selection: $settings.virtualControls) {
 					ForEach(VirtualControlsMode.allCases) { Text($0.label).tag($0) }
 				}
 			} footer: {
-				Text("Auto shows virtual controls when no supported controller is connected.")
+				Text("没连手柄时自动显示虚拟按键。")
 			}
 
 			if settings.virtualControls != .never {
 				Section {
-					Picker("Size", selection: $settings.controlsSize) {
+					Picker("大小", selection: $settings.controlsSize) {
 						ForEach(ControlsSize.allCases) { Text($0.label).tag($0) }
 					}
-					LabeledSlider(title: "Opacity", value: $settings.controlsOpacity, range: 0.2...1, step: 0.05,
+					LabeledSlider(title: "不透明度", value: $settings.controlsOpacity, range: 0.2...1, step: 0.05,
 						valueText: "\(Int((settings.controlsOpacity * 100).rounded()))%")
 				}
 
 				Section {
-					Toggle("Fixed sticks", isOn: $settings.fixedSticks)
+					Toggle("固定摇杆", isOn: $settings.fixedSticks)
 				} footer: {
 					Text("Sticks normally start wherever your thumb lands in the lower half. Fixed sticks stay in one spot on each side instead, and a touch near one moves it straight away.")
 				}
@@ -396,7 +396,7 @@ private struct AudioSettingsPage: View {
 	var body: some View {
 		Form {
 			Section {
-				Toggle("Microphone", isOn: $settings.microphone)
+				Toggle("麦克风", isOn: $settings.microphone)
 					.onChange(of: settings.microphone) { _, on in
 						guard on else { return }
 						AVAudioApplication.requestRecordPermission { granted in
@@ -414,13 +414,13 @@ private struct AudioSettingsPage: View {
 				Text("On the phone's speaker, echo cancellation stops your party hearing the game. With AirPods or other Bluetooth headphones the phone's mic is used, unless you're on iOS 26 with AirPods that support high-quality recording.")
 			}
 			Section {
-				Toggle("Keep playing in the background", isOn: $settings.backgroundAudio)
+				Toggle("后台继续串流", isOn: $settings.backgroundAudio)
 			} footer: {
 				Text("The game audio keeps playing when you switch to another app, and the stream stays connected for as long as you're away. The picture and controller pause, and the microphone is muted until you come back.")
 				Text("When it's off, or another app starts playing audio, iOS only gives iPlay5 about 30 seconds before it disconnects. It reconnects when you come back.")
 			}
 		}
-		.settingsPage("Audio")
+		.settingsPage("音频")
 	}
 }
 
@@ -432,7 +432,7 @@ private struct NetworkSettingsPage: View {
 		Form {
 			NetworkSettingsSections(settings: $settings, customConsoleName: customConsoleName)
 		}
-		.settingsPage("Network")
+		.settingsPage("网络")
 	}
 }
 
@@ -442,12 +442,12 @@ private struct DebugSettingsPage: View {
 	var body: some View {
 		Form {
 			Section {
-				Toggle("Frame capture button", isOn: $settings.frameCapture)
+				Toggle("截帧按钮", isOn: $settings.frameCapture)
 			} footer: {
 				Text("Adds a button at the bottom left of the stream that saves the last couple of seconds of frames, real and generated, to \(DeviceLayout.filesLocation) › Frame captures. Uses up to about 800 MB of memory while on.")
 			}
 		}
-		.settingsPage("Debug")
+		.settingsPage("调试")
 	}
 }
 
@@ -459,22 +459,22 @@ struct VideoSettingsSection: View {
 
 	var body: some View {
 		Section {
-			Picker("Resolution", selection: $settings.resolution) {
+			Picker("分辨率", selection: $settings.resolution) {
 				ForEach(StreamResolution.allCases) { Text($0.label).tag($0) }
 			}
-			Picker("Frame rate", selection: $settings.fps) {
+			Picker("帧率", selection: $settings.fps) {
 				Text("60 fps").tag(60)
 				Text("30 fps").tag(30)
 			}
 			VStack(alignment: .leading) {
 				HStack {
-					Text(bitrateTitle ?? (settings.autoBitrate ? "Starting bitrate" : "Bitrate"))
+					Text(bitrateTitle ?? (settings.autoBitrate ? "起始码率" : "码率"))
 					Spacer()
 					Text("\(settings.bitrateMbps) Mbps").foregroundStyle(.secondary).monospacedDigit()
 				}
 				Slider(value: Binding(get: { Double(settings.bitrateMbps) }, set: { settings.bitrateMbps = Int($0) }), in: 5...200, step: 5)
 			}
-			Picker("Codec", selection: $settings.codec) {
+			Picker("编码", selection: $settings.codec) {
 				ForEach(VideoCodecChoice.allCases) { Text($0.label).tag($0) }
 			}
 			.disabled(settings.hdr)
@@ -485,7 +485,7 @@ struct VideoSettingsSection: View {
 			Text("PS5 Remote Play tops out at 1080p60. HDR needs H.265 and HDR turned on in the PS5's video output settings. Changing these reconnects the stream.")
 			Text("The PS5 may cap the bitrate below what you ask for, so watch the stats overlay. Above 100 Mbps needs a strong connection (ideally the PS5 on Ethernet and 5 GHz or 6 GHz Wi-Fi) or you may see stutter.")
 			if customConsoleName == nil {
-				Text("To give one console its own video and network settings, swipe left on it in the console list and tap Settings.")
+				Text("想给某台主机单独设画质和网络，在列表里左滑它，再点设置。")
 			}
 		}
 	}
@@ -498,15 +498,15 @@ struct NetworkSettingsSections: View {
 
 	var body: some View {
 		Section {
-			Toggle("Smooth network hiccups", isOn: $settings.networkSmoothing)
+			Toggle("平滑网络卡顿", isOn: $settings.networkSmoothing)
 		} header: {
-			Text(customConsoleName.map { "Network for \($0)" } ?? "Network")
+			Text(customConsoleName.map { "Network for \($0)" } ?? "网络")
 		} footer: {
 			Text("For Wi-Fi that stutters. Waits a little longer for late video, keeps the picture moving (briefly smeared) instead of freezing when a frame is lost, and evens out uneven frames by holding one or two back. That adds up to about 17 ms per frame held, only while the network is acting up, and goes back to normal once it's calm. The stats overlay shows what it's doing. Changing this reconnects the stream.")
 		}
 
 		Section {
-			Toggle("Takion v20 protocol", isOn: $settings.takionV20)
+			Toggle("Takion v20 协议", isOn: $settings.takionV20)
 		} footer: {
 			Text("Offers the PS5 the newer stream protocol that recent official apps use. The PS5 decides; if it doesn't answer, the stream stays on the usual protocol. There's no measured latency gain yet, so compare with it off. The stats overlay shows which one is in use. Changing this reconnects the stream.")
 		}
@@ -564,19 +564,19 @@ struct ConsoleSettingsView: View {
 			Form {
 				if let console {
 					Section {
-						TextField("IP address or hostname", text: $remoteHost)
+						TextField("IP 地址或主机名", text: $remoteHost)
 							.keyboardType(.URL)
 							.textInputAutocapitalization(.never)
 							.autocorrectionDisabled()
 							.submitLabel(.done)
 							.onSubmit(saveRemoteHost)
 					} header: {
-						Text("Remote address")
+						Text("外网地址")
 					} footer: {
 						Text("For playing away from home without PSN. When \(console.name) isn't found on the local network, the app uses this address instead, such as your home's public IP or a dynamic DNS name. Your router needs to forward TCP 9295 and UDP 9295, 9296, 9297 and 9302 to \(console.name), which should have a reserved local IP. IPv4 only.")
 					}
 					Section {
-						Toggle("Custom settings", isOn: custom)
+						Toggle("自定义设置", isOn: custom)
 					} footer: {
 						Text("Give \(console.name) its own video and network settings, for example when it's on Ethernet and your other console is on Wi-Fi. Display and controller settings are always shared. While you play \(console.name), changes to video and network settings in the stream menu are saved here.")
 					}
@@ -586,10 +586,10 @@ struct ConsoleSettingsView: View {
 					}
 				}
 			}
-			.navigationTitle(console?.name ?? "Console")
+			.navigationTitle(console?.name ?? "主机")
 			.navigationBarTitleDisplayMode(.inline)
 			.toolbar {
-				ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+				ToolbarItem(placement: .confirmationAction) { Button("完成") { dismiss() } }
 			}
 		}
 		.onAppear { remoteHost = console?.remoteHost ?? "" }
@@ -609,10 +609,10 @@ struct SettingsView: View {
 				HelpSection()
 				AboutSection()
 			}
-			.navigationTitle("Settings")
+			.navigationTitle("设置")
 			.navigationBarTitleDisplayMode(.inline)
 			.toolbar {
-				ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+				ToolbarItem(placement: .confirmationAction) { Button("完成") { dismiss() } }
 			}
 		}
 	}
@@ -632,18 +632,18 @@ struct HelpSection: View {
 				isPreparingDiagnostics = true
 			} label: {
 				if isPreparingDiagnostics {
-					ProgressView("Preparing diagnostics…")
+					ProgressView("正在准备诊断信息…")
 				} else {
-					Label("Share diagnostics", systemImage: "ladybug")
+					Label("分享诊断信息", systemImage: "ladybug")
 				}
 			}
 			.disabled(isPreparingDiagnostics)
 			.background(PresentationAnchor(box: anchor))
 			Link(destination: URL(string: "https://github.com/reefbarman/iPlay5/issues/new")!) {
-				Label("Report a problem on GitHub", systemImage: "exclamationmark.bubble")
+				Label("到 GitHub 反馈问题", systemImage: "exclamationmark.bubble")
 			}
 		} header: {
-			Text("Help")
+			Text("帮助")
 		} footer: {
 			Text("The report has your phone model, screen details, settings and the app's logs since it was opened. IP addresses, keys, account IDs and console names are removed. Share it before closing the app, so the logs still cover the problem.")
 		}
@@ -651,10 +651,10 @@ struct HelpSection: View {
 			guard isPreparingDiagnostics else { return }
 			await prepareDiagnostics()
 		}
-		.alert("Couldn't prepare diagnostics", isPresented: $showDiagnosticsError) {
-			Button("OK", role: .cancel) {}
+		.alert("无法准备诊断信息", isPresented: $showDiagnosticsError) {
+			Button("好", role: .cancel) {}
 		} message: {
-			Text("Try sharing diagnostics again.")
+			Text("再试一次分享诊断信息。")
 		}
 	}
 

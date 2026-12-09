@@ -9,7 +9,7 @@ enum RegistrationError: LocalizedError {
 	var errorDescription: String? {
 		switch self {
 		case .invalidAccountID: "The PSN account ID should be the base64 value (8 bytes), for example \"AbCdEfGhIjk=\"."
-		case .couldNotStart: "Couldn't start registration."
+		case .couldNotStart: "无法开始配对。"
 		case .failed(let message): message
 		}
 	}
@@ -41,7 +41,7 @@ enum Registrar {
 					if success, let host {
 						result = .success(host.pointee)
 					} else {
-						result = .failure(RegistrationError.failed(error.map { String(cString: $0) } ?? "Registration failed"))
+						result = .failure(RegistrationError.failed(error.map { String(cString: $0) } ?? "配对失败"))
 					}
 					// ck_regist_destroy joins the registration thread, so it must not run on it.
 					DispatchQueue.main.async {

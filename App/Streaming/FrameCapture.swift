@@ -26,9 +26,9 @@ final class FrameCapture {
 		case busy, empty, off
 		var errorDescription: String? {
 			switch self {
-			case .busy: "Already saving a capture"
-			case .empty: "No frames captured yet"
-			case .off: "Frame capture is off"
+			case .busy: "正在保存截图"
+			case .empty: "还没有截帧"
+			case .off: "截帧已关"
 			}
 		}
 	}
@@ -160,7 +160,7 @@ final class FrameCapture {
 			if let old = entryIndex(slots[slotIndex].owner) { entries[old].slot = nil }
 		}
 		guard let blit = commandBuffer.makeBlitCommandEncoder() else { return }
-		blit.label = "Frame capture"
+		blit.label = "截帧"
 		blit.copy(from: luma, to: slots[slotIndex].luma)
 		blit.copy(from: chroma, to: slots[slotIndex].chroma)
 		blit.endEncoding()
@@ -208,7 +208,7 @@ final class FrameCapture {
 		guard let luma = texture(fmt.luma, fmt.width, fmt.height),
 			let chroma = texture(fmt.chroma, fmt.chromaWidth, fmt.chromaHeight)
 		else {
-			log.error("Frame capture: out of memory for another frame")
+			log.error("截帧：内存不足")
 			return nil
 		}
 		return Slot(luma: luma, chroma: chroma)
@@ -228,7 +228,7 @@ final class FrameCapture {
 		let stamp = DateFormatter()
 		stamp.dateFormat = "yyyy-MM-dd HH-mm-ss"
 		let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-		let dir = documents.appendingPathComponent("Frame captures").appendingPathComponent(stamp.string(from: Date()))
+		let dir = documents.appendingPathComponent("截帧记录").appendingPathComponent(stamp.string(from: Date()))
 		try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
 
 		let bps = format.bytesPerSample

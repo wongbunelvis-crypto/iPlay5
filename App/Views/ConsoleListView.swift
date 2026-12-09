@@ -27,11 +27,11 @@ struct ConsoleListView: View {
 			List {
 				if store.consoles.isEmpty {
 					ContentUnavailableView {
-						Label("No consoles yet", systemImage: "playstation.logo")
+						Label("还没有主机", systemImage: "playstation.logo")
 					} description: {
 						Text("Link your PS5 to start streaming. Have it on the same Wi-Fi, then open Settings › System › Remote Play › Link Device on the PS5 to get a PIN.\n\nPlay with a connected game controller or use the virtual controls.")
 					} actions: {
-						Button("Add console") { showingAdd = true }
+						Button("添加主机") { showingAdd = true }
 							.buttonStyle(.borderedProminent)
 					}
 				}
@@ -49,13 +49,13 @@ struct ConsoleListView: View {
 					.id(console.id)
 					.listRowBackground(selected ? Color.accentColor.opacity(0.18) : nil)
 					.swipeActions {
-						Button("Remove", role: .destructive) { store.remove(console) }
-						Button("Settings") { consoleSettings = console }
+						Button("删除", role: .destructive) { store.remove(console) }
+						Button("设置") { consoleSettings = console }
 							.tint(.gray)
 					}
 					.contextMenu {
 						Button { consoleSettings = console } label: {
-							Label("Console settings", systemImage: "slider.horizontal.3")
+							Label("主机设置", systemImage: "slider.horizontal.3")
 						}
 					}
 				}
@@ -205,9 +205,9 @@ private struct ConsoleRow: View {
 			if waking {
 				ProgressView()
 			} else if status?.state == .standby {
-				Button(action: wake) { buttonLabel("Wake") }.buttonStyle(.bordered)
+				Button(action: wake) { buttonLabel("唤醒") }.buttonStyle(.bordered)
 			} else {
-				Button(action: play) { buttonLabel("Play") }
+				Button(action: play) { buttonLabel("开始游玩") }
 					.buttonStyle(.borderedProminent)
 					.disabled(status?.state != .ready && status != nil)
 			}
@@ -231,12 +231,12 @@ private struct ConsoleRow: View {
 	@ViewBuilder private var statusLabel: some View {
 		switch status?.state {
 		case .ready:
-			Label(status?.runningApp.isEmpty == false ? status!.runningApp : "Ready", systemImage: "circle.fill")
+			Label(status?.runningApp.isEmpty == false ? status!.runningApp : "就绪", systemImage: "circle.fill")
 				.font(.caption).foregroundStyle(.green)
 		case .standby:
-			Label("Rest mode", systemImage: "moon.fill").font(.caption).foregroundStyle(.orange)
+			Label("待机模式", systemImage: "moon.fill").font(.caption).foregroundStyle(.orange)
 		default:
-			Label(waking ? "Waking…" : "Not found", systemImage: "circle").font(.caption).foregroundStyle(.secondary)
+			Label(waking ? "正在唤醒…" : "未找到", systemImage: "circle").font(.caption).foregroundStyle(.secondary)
 		}
 	}
 }

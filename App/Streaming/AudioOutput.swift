@@ -156,13 +156,13 @@ final class AudioOutput {
 		guard source != nil, !outputPaused else { return }
 		outputPaused = true
 		engine.pause()
-		log.notice("Audio paused for the background")
+		log.notice("音频已在后台暂停")
 	}
 
 	func resumeOutput() {
 		guard outputPaused else { return }
 		outputPaused = false
-		restart(reason: "back from the background")
+		restart(reason: "已从后台返回")
 	}
 
 	var muted: Bool {
@@ -300,7 +300,7 @@ final class AudioOutput {
 	/// The audio server restarted: every engine is dead, so start over with a new one.
 	private func rebuild() {
 		guard let session else { return }
-		log.notice("Rebuilding audio after a media services reset")
+		log.notice("媒体服务重置，正在重建音频")
 		let mic = micEnabled
 		let live = micLive
 		let paused = outputPaused

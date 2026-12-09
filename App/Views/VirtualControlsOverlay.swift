@@ -144,8 +144,8 @@ final class VirtualControlsOverlay: UIView {
 			button("×", right, row + 36 * s, CK_BUTTON_CROSS),
 			button("L3", x + 76 * s, row + 37 * s, CK_BUTTON_L3),
 			button("R3", right - 76 * s, row + 37 * s, CK_BUTTON_R3),
-			Control("Create", systemRect(middle - 32), .button(CK_BUTTON_SHARE.rawValue), rounded: true, icon: Self.createIcon),
-			Control("Options", systemRect(middle + 32), .button(CK_BUTTON_OPTIONS.rawValue), rounded: true, icon: Self.optionsIcon),
+			Control("创建", systemRect(middle - 32), .button(CK_BUTTON_SHARE.rawValue), rounded: true, icon: Self.createIcon),
+			Control("选项", systemRect(middle + 32), .button(CK_BUTTON_OPTIONS.rawValue), rounded: true, icon: Self.optionsIcon),
 		]
 		setNeedsDisplay()
 	}

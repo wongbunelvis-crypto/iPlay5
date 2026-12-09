@@ -104,7 +104,7 @@ enum VideoCodecChoice: String, Codable, CaseIterable, Identifiable {
 	case h264
 
 	var id: String { rawValue }
-	var label: String { self == .h265 ? "H.265 (HEVC)" : "H.264" }
+	var label: String { self == .h265 ? "H.265（HEVC）" : "H.264" }
 }
 
 enum DisplayMode: String, Codable, CaseIterable, Identifiable {
@@ -114,7 +114,7 @@ enum DisplayMode: String, Codable, CaseIterable, Identifiable {
 	case zoom
 
 	var id: String { rawValue }
-	var label: String { self == .fit ? "Fit" : "Zoom to fill" }
+	var label: String { self == .fit ? "适应" : "放大填满" }
 }
 
 
@@ -124,9 +124,9 @@ enum VirtualControlsMode: String, Codable, CaseIterable, Identifiable {
 	var id: Self { self }
 	var label: String {
 		switch self {
-		case .auto: "Auto"
-		case .always: "Always show"
-		case .never: "Never show"
+		case .auto: "自动"
+		case .always: "始终显示"
+		case .never: "从不显示"
 		}
 	}
 }
@@ -137,9 +137,9 @@ enum UpscalingMode: String, Codable, CaseIterable, Identifiable {
 	var id: Self { self }
 	var label: String {
 		switch self {
-		case .bilinear: "Bilinear"
-		case .sharp: "Sharp"
-		case .metalFX: "MetalFX Spatial"
+		case .bilinear: "双线性"
+		case .sharp: "清晰"
+		case .metalFX: "MetalFX 空间超分"
 		case .metalFX4K: "MetalFX 4K"
 		}
 	}
@@ -155,8 +155,8 @@ enum PhoneHaptics: String, Codable, CaseIterable, Identifiable {
 	var label: String {
 		switch self {
 		case .off: "Off"
-		case .light: "Light"
-		case .full: "Full"
+		case .light: "轻"
+		case .full: "全强"
 		}
 	}
 	var scale: Float {
@@ -175,9 +175,9 @@ enum ControllerVibration: String, Codable, CaseIterable, Identifiable {
 	var id: Self { self }
 	var label: String {
 		switch self {
-		case .light: "Light"
-		case .medium: "Medium"
-		case .full: "Full"
+		case .light: "轻"
+		case .medium: "中"
+		case .full: "全强"
 		}
 	}
 	var scale: Float {
@@ -198,8 +198,8 @@ enum GyroAimMode: String, Codable, CaseIterable, Identifiable {
 		switch self {
 		case .off: "Off"
 		case .always: "Always"
-		case .holdingL2: "While holding L2"
-		case .holdingR1: "While holding R1"
+		case .holdingL2: "按住 L2 时"
+		case .holdingR1: "按住 R1 时"
 		}
 	}
 }
@@ -212,9 +212,9 @@ enum GyroAimTurning: String, Codable, CaseIterable, Identifiable {
 	var id: Self { self }
 	var label: String {
 		switch self {
-		case .turnAndTilt: "Turn and tilt"
-		case .turn: "Turn"
-		case .tilt: "Tilt"
+		case .turnAndTilt: "转动与倾斜"
+		case .turn: "转动"
+		case .tilt: "倾斜"
 		}
 	}
 	var usesYaw: Bool { self != .tilt }
@@ -227,9 +227,9 @@ enum ControlsSize: String, Codable, CaseIterable, Identifiable {
 	var id: Self { self }
 	var label: String {
 		switch self {
-		case .small: "Small"
-		case .medium: "Medium"
-		case .large: "Large"
+		case .small: "小"
+		case .medium: "中"
+		case .large: "大"
 		}
 	}
 	var scale: CGFloat {
@@ -252,8 +252,8 @@ enum StatsMode: String, Codable, CaseIterable, Identifiable {
 	var label: String {
 		switch self {
 		case .off: "Off"
-		case .simple: "Simple"
-		case .advanced: "Advanced"
+		case .simple: "简明"
+		case .advanced: "高级"
 		}
 	}
 }

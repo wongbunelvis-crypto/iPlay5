@@ -1,45 +1,22 @@
 import GameController
 import UIKit
 
-/// iOS 27's setting for what a controller's Home button does inside apps.
-///
-/// Out of the box ("system default") iOS opens its Game Overlay on Home and
-/// ignores the app's `preferredSystemGestureState`, so Home can't reach the PS5
-/// as the PS button. The user can switch it to defer to the app, after which
-/// `ControllerInput.claimSystemGestures` gets the button. Earlier iOS versions
-/// have no such setting and already honour the claim.
-///
-/// Needs the iOS 27 SDK (Xcode 27) to build.
+/// 中文构建：原有实现依赖 iOS 27 才有的
+/// `GCControllerHomeButtonSettingsManager`，需要 Xcode 27 的 SDK。
+/// 普通苹果编译机上没有这份 SDK，所以换成等价接口的空实现：
+/// 功能降级为「不支持在系统设置里改 Home 键行为」，
+/// 用户仍然可以点画面左上角出现屏幕上的 PS 键。
 enum HomeButtonSetting {
-	/// The setting exists on this iOS version
-	static var isSupported: Bool {
-		if #available(iOS 27, *) { true } else { false }
-	}
+	/// 这台设备是否支持系统级的 Home 键设置
+	static var isSupported: Bool { false }
 
-	/// iOS keeps Home for itself whatever the app asks. False when it can't tell,
-	/// including when no controller is connected (iOS only answers while one is).
-	@MainActor static var blocksApps: Bool {
-		guard #available(iOS 27, *), ControllerInput.hasSupportedController else { return false }
-		do {
-			let setting = try GCControllerHomeButtonSettingsManager().controllerHomeButtonInAppAction
-			log.notice("Controller Home button in apps: \(setting.action.rawValue, privacy: .public)")
-			return setting.action == .systemDefault
-		} catch {
-			log.error("Couldn't read the controller Home button setting: \(error, privacy: .public)")
-			return false
-		}
-	}
+	/// 系统是否把 Home 键留给自己（不让 App 拿到）
+	@MainActor static var blocksApps: Bool { false }
 
-	/// Opens the Settings app at the screen where the user picks what Home does in apps
+	/// 打开系统设置里对应的页面
 	@MainActor static func openSettings() {
-		guard #available(iOS 27, *) else { return }
-		do {
-			try GCControllerHomeButtonSettingsManager().openControllerHomeButtonSettings(for: .customizeInAppAction)
-		} catch {
-			log.error("Couldn't open the controller Home button settings: \(error, privacy: .public)")
-			if let url = URL(string: UIApplication.openSettingsURLString) {
-				UIApplication.shared.open(url)
-			}
+		if let url = URL(string: UIApplication.openSettingsURLString) {
+			UIApplication.shared.open(url)
 		}
 	}
 }

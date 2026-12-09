@@ -1,6 +1,6 @@
 import Foundation
 
-/// "Optimise connection": watches the running stream for a short while and suggests
+/// "优化连接": watches the running stream for a short while and suggests
 /// a bitrate (and network smoothing) from what actually arrived.
 ///
 /// There's no way to measure raw throughput to the PS5, and it sends much less on a
@@ -32,8 +32,8 @@ struct ConnectionCheck {
 	func result(for settings: StreamSettings) -> ConnectionCheckResult {
 		guard let first = samples.first, let last = samples.last else {
 			return ConnectionCheckResult(
-				verdict: .inconclusive, title: "Couldn't check the connection",
-				detail: "The stream wasn't running long enough. Try again while playing.")
+				verdict: .inconclusive, title: "无法检测连接",
+				detail: "串流时间不够长，播放中再试。")
 		}
 		let requested = settings.bitrateMbps
 		let averageLoss = samples.map(\.packetLoss).reduce(0, +) / Double(samples.count)
@@ -60,7 +60,7 @@ struct ConnectionCheck {
 				detail += " The bitrate is already low. Moving closer to the router, or the PS5 on Ethernet, should help."
 			}
 			return ConnectionCheckResult(
-				verdict: .tooHigh, title: "Your connection is dropping video", detail: detail + pingNote,
+				verdict: .tooHigh, title: "你的连接在丢画面", detail: detail + pingNote,
 				bitrateMbps: suggestion >= 10 && suggestion < requested ? suggestion : nil,
 				networkSmoothing: smoothing ? true : nil)
 		}
@@ -70,25 +70,25 @@ struct ConnectionCheck {
 			let detail = "\(framesText.capitalizedFirst) lost in \(Self.duration) seconds at \(requested) Mbps. That's a small hitch now and then."
 				+ (smoothing ? " Network smoothing should ride these out." : " Keep the current settings.")
 			return ConnectionCheckResult(
-				verdict: .minorHiccups, title: "Mostly smooth, a few hiccups", detail: detail + pingNote,
+				verdict: .minorHiccups, title: "基本流畅，偶尔卡一下", detail: detail + pingNote,
 				networkSmoothing: smoothing ? true : nil)
 		}
 
 		// Clean. Only suggest more if the stream actually used most of what was asked for.
 		if peak < Double(requested) * 0.6 {
 			return ConnectionCheckResult(
-				verdict: .inconclusive, title: "No loss, but not a full test",
+				verdict: .inconclusive, title: "没有丢包，但测试不完整",
 				detail: "Nothing was lost, but the PS5 only sent up to \(Int(peak.rounded())) of the \(requested) Mbps you asked for. That's normal on menus and quiet scenes. Check again during busy gameplay to see whether a higher bitrate would hold up." + pingNote)
 		}
 		if requested < 100 {
 			let suggestion = min(100, Self.roundDown5(Double(requested) * 1.5))
 			return ConnectionCheckResult(
-				verdict: .roomToGrow, title: "Clean connection",
+				verdict: .roomToGrow, title: "连接干净",
 				detail: "No loss at \(requested) Mbps. You could try \(suggestion) Mbps for a sharper picture in busy scenes, then check again." + pingNote,
 				bitrateMbps: suggestion)
 		}
 		return ConnectionCheckResult(
-			verdict: .good, title: "Clean connection",
+			verdict: .good, title: "连接干净",
 			detail: "No loss at \(requested) Mbps. Your current settings are a good fit." + pingNote)
 	}
 
@@ -112,8 +112,8 @@ struct ConnectionCheckResult: Equatable {
 		switch (bitrateMbps, networkSmoothing) {
 		case (let rate?, true?): "Use \(rate) Mbps and smoothing"
 		case (let rate?, _): "Use \(rate) Mbps"
-		case (nil, true?): "Turn on smoothing"
-		default: "Apply"
+		case (nil, true?): "开启平滑"
+		default: "应用"
 		}
 	}
 

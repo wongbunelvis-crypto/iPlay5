@@ -27,7 +27,7 @@ struct PSNSignInView: View {
 						Button {
 							useSafari = true
 						} label: {
-							Label("Passkey or password manager not working? Use Safari", systemImage: "safari")
+							Label("通行密钥或密码管理器用不了？改用 Safari", systemImage: "safari")
 								.font(.callout)
 								.frame(maxWidth: .infinity)
 						}
@@ -37,19 +37,19 @@ struct PSNSignInView: View {
 				}
 				if working {
 					Color.black.opacity(0.4).ignoresSafeArea()
-					ProgressView("Getting your account ID…")
+					ProgressView("正在获取账号 ID…")
 						.padding()
 						.background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
 				}
 			}
-			.navigationTitle("Sign in to PSN")
+			.navigationTitle("登录 PSN")
 			.navigationBarTitleDisplayMode(.inline)
 			.toolbar {
-				ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+				ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
 			}
-			.alert("Couldn't get account ID", isPresented: .constant(error != nil)) {
+			.alert("拿不到账号 ID", isPresented: .constant(error != nil)) {
 				// In the paste flow, stay put so the URL can be fixed or re-pasted
-				Button("OK") { error = nil; if !useSafari { dismiss() } }
+				Button("好") { error = nil; if !useSafari { dismiss() } }
 			} message: {
 				Text(error ?? "")
 			}
@@ -62,7 +62,7 @@ struct PSNSignInView: View {
 				Button {
 					openURL(PSNAuth.loginURL)
 				} label: {
-					Label("Open PSN sign-in in Safari", systemImage: "safari")
+					Label("用 Safari 打开 PSN 登录", systemImage: "safari")
 				}
 			} footer: {
 				Text("Sign in with your passkey or password manager as usual. You'll end up on a blank or error page on remoteplay.dl.playstation.net. That's expected: tap the address bar, copy the whole URL and come back here.")
@@ -82,16 +82,16 @@ struct PSNSignInView: View {
 					.keyboardType(.URL)
 					.font(.callout.monospaced())
 					.lineLimit(1...4)
-				Button("Continue") { Task { await submitPasted() } }
+				Button("继续") { Task { await submitPasted() } }
 					.disabled(pasted.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 			} header: {
-				Text("Paste the redirect URL")
+				Text("粘贴跳转后的网址")
 			} footer: {
-				Text("The code in the URL only works once and expires after a few minutes, so paste it soon after signing in.")
+				Text("网址里的码只能用一次，几分钟就会过期，登录后尽快粘贴。")
 			}
 
 			Section {
-				Button("Sign in inside the app instead") { useSafari = false }
+				Button("改为在 App 内登录") { useSafari = false }
 					.font(.callout)
 			}
 		}

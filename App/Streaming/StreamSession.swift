@@ -90,7 +90,7 @@ final class StreamSession {
 	private(set) var goingToSleep = false
 	/// A short message for the user, e.g. a rest mode request that failed
 	private(set) var notice: String?
-	/// "Optimise connection" while it's watching the stream, and what it found
+	/// "优化连接" while it's watching the stream, and what it found
 	private(set) var connectionCheck: ConnectionCheck?
 	private(set) var connectionCheckResult: ConnectionCheckResult?
 	/// Streaming with the mic on (setting on and permission granted)
@@ -215,7 +215,7 @@ final class StreamSession {
 			return
 		}
 		guard let renderer else {
-			state = .ended(error: "Metal isn't available on this device.")
+			state = .ended(error: "这台设备不支持 Metal。")
 			return
 		}
 		switch state {
@@ -232,7 +232,7 @@ final class StreamSession {
 		qualityPeak = 0
 		qualityLostAtStart = 0
 		if let latest = latestConsole?(), latest.id == console.id {
-			if latest.host != console.host { log.notice("Console address changed since the stream screen opened, using the new one") }
+			if latest.host != console.host { log.notice("主机地址变了，已改用新地址") }
 			console = latest
 		}
 
@@ -322,7 +322,7 @@ final class StreamSession {
 		guard let created else {
 			ref.release()
 			connectionRef = nil
-			state = .ended(error: "Couldn't create the Remote Play session.")
+			state = .ended(error: "无法建立远程游玩会话。")
 			return
 		}
 		handle = created
@@ -380,7 +380,7 @@ final class StreamSession {
 		}
 	}
 
-	/// Manual reconnect from the "Disconnected" screen
+	/// Manual reconnect from the "已断开" screen
 	func reconnect() {
 		cancelReconnect()
 		start()
@@ -388,7 +388,7 @@ final class StreamSession {
 
 	// MARK: - Background (main thread)
 
-	/// Switching apps shouldn't cost the connection. With "Keep playing in the background" the
+	/// Switching apps shouldn't cost the connection. With "后台继续串流" the
 	/// game audio carries on and iOS keeps us running for as long as it plays. Otherwise (or if
 	/// another app takes over the audio) iOS gives up to about 30 seconds. Shortly before that
 	/// runs out we disconnect cleanly (so the console lets go of us) and reconnect on return.
@@ -405,7 +405,7 @@ final class StreamSession {
 			}
 		}
 		guard handle != nil, backgroundTask == .invalid else { return }
-		backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "Keep the stream connected") { [weak self] in
+		backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "保持串流连接") { [weak self] in
 			self?.backgroundTimeExpired()
 		}
 		backgroundDeadlineTimer?.invalidate()
@@ -424,7 +424,7 @@ final class StreamSession {
 		guard remaining < Self.backgroundDisconnectMargin else { return }
 		backgroundDeadlineTimer?.invalidate()
 		backgroundDeadlineTimer = nil
-		log.notice("Background time nearly up, disconnecting until the app returns")
+		log.notice("后台时间快到了，先断开，回到 App 再连")
 		disconnectForBackground()
 		// The background task ends once the old connection has closed (shutdownFinished)
 		if shutdownsInFlight == 0 { endBackgroundTask() }
@@ -443,7 +443,7 @@ final class StreamSession {
 		}
 		if resumeInForeground {
 			resumeInForeground = false
-			log.notice("Back from the background, reconnecting")
+			log.notice("已从后台返回，正在重连")
 			start()
 		}
 		// Otherwise the connection is still up: unpausing (from the view) asks for a fresh keyframe
@@ -455,7 +455,7 @@ final class StreamSession {
 		backgroundDeadlineTimer?.invalidate()
 		backgroundDeadlineTimer = nil
 		if handle != nil {
-			log.notice("Background time ran out, disconnecting until the app returns")
+			log.notice("后台时间已用完，已断开，回到 App 再连")
 			disconnectForBackground()
 		}
 		endBackgroundTask()
@@ -615,8 +615,8 @@ final class StreamSession {
 
 	/// Debug: saves the last few seconds of frames (see FrameCapture)
 	func saveFrameCapture() {
-		guard let renderer, captureStatus != "Saving…" else { return }
-		captureStatus = "Saving…"
+		guard let renderer, captureStatus != "正在保存…" else { return }
+		captureStatus = "正在保存…"
 		renderer.saveCapture { [weak self] result in
 			guard let self else { return }
 			switch result {
@@ -626,7 +626,7 @@ final class StreamSession {
 				captureStatus = "Capture failed: \(error.localizedDescription)"
 			}
 			DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in
-				if self?.captureStatus != "Saving…" { self?.captureStatus = nil }
+				if self?.captureStatus != "正在保存…" { self?.captureStatus = nil }
 			}
 		}
 	}
@@ -689,7 +689,7 @@ final class StreamSession {
 		applyMicState()
 	}
 
-	/// Paused streams are silent, except in another app with "Keep playing in the background" on
+	/// Paused streams are silent, except in another app with "后台继续串流" on
 	private func applyAudioMute() {
 		audio.muted = paused && !(backgrounded && settings.backgroundAudio)
 	}
@@ -825,7 +825,7 @@ final class StreamSession {
 			// since then reference ones we skipped. Start clean from a keyframe.
 			connection.resetDecoder = false
 			decoder.reset()
-			log.notice("Back from the background, resetting the video decoder")
+			log.notice("已从后台返回，正在重置视频解码器")
 		}
 		let ok = decoder.decode(buf, count: size)
 		// Telling chiaki a frame failed only reports it as corrupt, which doesn't get a

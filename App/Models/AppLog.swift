@@ -39,7 +39,7 @@ struct AppLog: Sendable {
 enum AppLogLevel: String, Sendable {
 	case debug, info, notice
 	case error = "ERROR"
-	case fault = "FAULT"
+	case fault = "故障"
 }
 
 struct AppLogLine: Sendable {

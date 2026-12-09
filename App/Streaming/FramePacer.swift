@@ -2,7 +2,7 @@ import CoreVideo
 import Foundation
 import QuartzCore
 
-/// The renderer's half of "Smooth network hiccups": an adaptive smoothing buffer.
+/// The renderer's half of "平滑网络卡顿": an adaptive smoothing buffer.
 ///
 /// Normally a frame is drawn the moment it's decoded, so uneven arrival (Wi-Fi jitter,
 /// a clump of frames after a stall) shows as uneven motion. While arrivals are uneven

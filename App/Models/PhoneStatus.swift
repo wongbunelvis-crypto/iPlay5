@@ -62,10 +62,10 @@ final class PhoneStatus {
 
 	var thermalText: String {
 		switch thermalState {
-		case .nominal: "Normal"
-		case .fair: "Warm"
-		case .serious: "Hot"
-		case .critical: "Very hot"
+		case .nominal: "普通"
+		case .fair: "温"
+		case .serious: "烫"
+		case .critical: "很烫"
 		@unknown default: "Unknown"
 		}
 	}

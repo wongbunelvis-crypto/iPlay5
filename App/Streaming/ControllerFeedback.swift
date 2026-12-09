@@ -90,7 +90,7 @@ struct TriggerEffect: Equatable {
 /// - DualSense: haptics and rumble through its actuators, adaptive triggers
 ///   per zone, lightbar and player LEDs.
 /// - Controllers with trigger motors (Xbox): rumble, plus trigger vibration
-///   effects and the "click" of a weapon or resistance effect on the trigger motors.
+///   effects and the "点按" of a weapon or resistance effect on the trigger motors.
 /// - DualShock 4: rumble and lightbar. Anything else with haptics: rumble.
 /// - No controller (on-screen controls), or one without motors (e.g. a clamp
 ///   like the Backbone): rumble, haptics and trigger effects on the phone itself.

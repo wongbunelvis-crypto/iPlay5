@@ -73,16 +73,16 @@ struct AboutSection: View {
 		Section {
 			LabeledContent("Version", value: AppInfo.version)
 			Link(destination: AppInfo.sourceURL) {
-				Label("Source code", systemImage: "chevron.left.forwardslash.chevron.right")
+				Label("源代码", systemImage: "chevron.left.forwardslash.chevron.right")
 			}
 			NavigationLink { LicensesView() } label: {
-				Label("Licences", systemImage: "doc.text")
+				Label("许可协议", systemImage: "doc.text")
 			}
 			Link(destination: AppInfo.privacyPolicy) {
-				Label("Privacy policy", systemImage: "hand.raised")
+				Label("隐私政策", systemImage: "hand.raised")
 			}
 		} header: {
-			Text("About")
+			Text("关于")
 		} footer: {
 			Text("iPlay5 is free software under the GNU Affero General Public License v3. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.")
 		}
@@ -99,7 +99,7 @@ struct LicensesView: View {
 				}
 			}
 		}
-		.navigationTitle("Licences")
+		.navigationTitle("许可协议")
 		.navigationBarTitleDisplayMode(.inline)
 	}
 }

@@ -108,7 +108,7 @@ final class MetalRenderer {
 	private var capture: FrameCapture?
 	/// Network smoothing's buffer (nil when off). Guarded by `lock`.
 	private var pacer: FramePacer?
-	/// "Video thread only" state below is touched by whichever thread is drawing: the
+	/// "仅视频线程" state below is touched by whichever thread is drawing: the
 	/// video thread, or the pacer's while it's holding frames back. This keeps them apart.
 	private let renderLock = NSLock()
 	/// Video thread: frames were lost before the next one to be decoded
@@ -140,7 +140,7 @@ final class MetalRenderer {
 		self.device = device
 		self.queue = queue
 		frameGenerator = FrameGenerator(device: device, library: library)
-		if frameGenerator == nil { log.error("Frame generation shaders failed to load") }
+		if frameGenerator == nil { log.error("帧生成着色器加载失败") }
 
 		func pipeline(_ format: MTLPixelFormat, fragment: String = "stream_fragment") -> MTLRenderPipelineState? {
 			let desc = MTLRenderPipelineDescriptor()

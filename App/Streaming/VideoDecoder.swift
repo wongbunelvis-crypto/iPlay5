@@ -117,7 +117,7 @@ final class VideoDecoder {
 		if waitingForKeyframe {
 			guard keyframe else { return true }
 			waitingForKeyframe = false
-			log.notice("Keyframe arrived, decoding again")
+			log.notice("关键帧已到，恢复解码")
 		}
 		if session == nil, !createSession(format) { return false }
 		guard let session else { return false }

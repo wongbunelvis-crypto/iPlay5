@@ -5,18 +5,18 @@ import UIKit
 /// Both iPhone Duo screens are a similar shape (inner 2853×2007px, outer
 /// 2034×1398px, both about 1.4:1), so they're told apart by size. The inner
 /// screen's short side is far bigger than any normal iPhone's (1320px at most).
-/// Sizes are compared in pixels, not points: Display Zoom ("Larger Text")
+/// Sizes are compared in pixels, not points: Display Zoom ("更大字体")
 /// shrinks the point size of the same panel.
 ///
 /// iPads are never foldables, even though the bigger ones have screens as wide
 /// as the Duo's inner one. Their windows can be any size (Split View, Stage
-/// Manager), so a small window mustn't read as "folded".
+/// Manager), so a small window mustn't read as "已折叠".
 enum DeviceLayout {
 	static let isPad = UIDevice.current.userInterfaceIdiom == .pad
 	/// What to call this device in messages: "phone" or "iPad"
 	static var deviceNoun: String { isPad ? "iPad" : "phone" }
 	/// Where the app's documents show up in the Files app
-	static var filesLocation: String { isPad ? "Files › On My iPad › iPlay5" : "Files › On My iPhone › iPlay5" }
+	static var filesLocation: String { isPad ? "文件 › 我的 iPad › iPlay5" : "文件 › 我的 iPhone › iPlay5" }
 
 	private static let innerScreenMinShortSidePixels: CGFloat = 1700
 	/// Model identifiers of known foldables. Others are picked up the first time

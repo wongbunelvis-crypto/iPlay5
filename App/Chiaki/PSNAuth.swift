@@ -16,7 +16,7 @@ enum PSNAuth {
 
 		var errorDescription: String? {
 			switch self {
-			case .noCode: "Sign-in didn't return a code. Try again."
+			case .noCode: "登录没有返回授权码，请重试。"
 			case .badResponse(let detail): "PSN rejected the request: \(detail)"
 			}
 		}
@@ -35,7 +35,7 @@ enum PSNAuth {
 			.init(name: "service_logo", value: "ps"),
 			.init(name: "layout_type", value: "popup"),
 			.init(name: "smcid", value: "remoteplay"),
-			.init(name: "prompt", value: "always"),
+			.init(name: "prompt", value: "总是"),
 			.init(name: "PlatformPrivacyWs1", value: "minimal"),
 			.init(name: "duid", value: deviceUID),
 		]
@@ -85,7 +85,7 @@ enum PSNAuth {
 		]
 		var request = URLRequest(url: tokenURL)
 		request.httpMethod = "POST"
-		request.setValue(basicAuth, forHTTPHeaderField: "Authorization")
+		request.setValue(basicAuth, forHTTPHeaderField: "授权")
 		request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
 		// URLComponents leaves '+' alone, which form decoding treats as a space
 		request.httpBody = form.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B").data(using: .utf8)
@@ -95,7 +95,7 @@ enum PSNAuth {
 		}
 
 		var infoRequest = URLRequest(url: tokenURL.appendingPathComponent(accessToken))
-		infoRequest.setValue(basicAuth, forHTTPHeaderField: "Authorization")
+		infoRequest.setValue(basicAuth, forHTTPHeaderField: "授权")
 		infoRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
 		let info = try await json(infoRequest)
 		let userID: UInt64? =

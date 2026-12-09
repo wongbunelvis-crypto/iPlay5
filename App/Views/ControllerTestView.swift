@@ -17,9 +17,9 @@ final class ControllerTester {
 		var label: String {
 			switch self {
 			case .off: "Off"
-			case .resistance: "Resistance"
-			case .weapon: "Weapon"
-			case .vibration: "Vibration"
+			case .resistance: "阻力"
+			case .weapon: "武器"
+			case .vibration: "震动"
 			}
 		}
 
@@ -45,10 +45,10 @@ final class ControllerTester {
 
 	private(set) var pad = CKPadState()
 	private(set) var controllerName: String?
-	private(set) var motionSource = "Phone gyro"
+	private(set) var motionSource = "手机体感"
 	private(set) var hasAdaptiveTriggers = false
 	private(set) var hasLight = false
-	private(set) var rumbleOn = "Phone"
+	private(set) var rumbleOn = "手机"
 	/// rad/s and g, in DualSense axes
 	private(set) var gyro = SIMD3<Float>.zero
 	private(set) var accel = SIMD3<Float>.zero
@@ -339,11 +339,11 @@ final class ControllerTester {
 	private func refreshController() {
 		let controller = input.activeController
 		lastController = controller
-		controllerName = input.controllerName ?? (controller != nil ? "Controller" : nil)
+		controllerName = input.controllerName ?? (controller != nil ? "手柄" : nil)
 		hasAdaptiveTriggers = controller?.extendedGamepad is GCDualSenseGamepad
 		hasLight = controller?.light != nil
-		motionSource = controller?.motion?.hasRotationRate == true ? "Controller gyro" : "Phone gyro"
-		rumbleOn = controller?.haptics?.supportedLocalities.isEmpty == false ? "Controller" : "Phone"
+		motionSource = controller?.motion?.hasRotationRate == true ? "手柄体感" : "手机体感"
+		rumbleOn = controller?.haptics?.supportedLocalities.isEmpty == false ? "手柄" : "手机"
 		touches = [nil, nil]
 		// A different controller (or the phone) starts over, level with however it's held,
 		// with the axes matched last time
@@ -356,7 +356,7 @@ final class ControllerTester {
 		orientation = simd_quatf(ix: 0, iy: 0, iz: 0, r: 1)
 	}
 
-	private var axesKey: String { "ControllerTest.gravityAxes.\(controllerName ?? "Phone")" }
+	private var axesKey: String { "ControllerTest.gravityAxes.\(controllerName ?? "手机")" }
 
 	// MARK: - Motion
 
@@ -487,28 +487,28 @@ struct ControllerTestView: View {
 	@State private var tester = ControllerTester()
 
 	private static let lightbarColors: [(name: String, r: UInt8, g: UInt8, b: UInt8)] = [
-		("Red", 255, 0, 0), ("Green", 0, 255, 0), ("Blue", 0, 0, 255),
-		("Purple", 160, 0, 255), ("White", 255, 255, 255), ("Off", 0, 0, 0),
+		("红色", 255, 0, 0), ("绿色", 0, 255, 0), ("蓝色", 0, 0, 255),
+		("Purple", 160, 0, 255), ("白色", 255, 255, 255), ("Off", 0, 0, 0),
 	]
 
 	private static let buttonNames: [(CKButton, String)] = [
-		(CK_BUTTON_CROSS, "Cross"), (CK_BUTTON_MOON, "Circle"), (CK_BUTTON_BOX, "Square"), (CK_BUTTON_PYRAMID, "Triangle"),
-		(CK_BUTTON_DPAD_UP, "Up"), (CK_BUTTON_DPAD_DOWN, "Down"), (CK_BUTTON_DPAD_LEFT, "Left"), (CK_BUTTON_DPAD_RIGHT, "Right"),
+		(CK_BUTTON_CROSS, "叉键"), (CK_BUTTON_MOON, "Circle"), (CK_BUTTON_BOX, "方块键"), (CK_BUTTON_PYRAMID, "三角键"),
+		(CK_BUTTON_DPAD_UP, "上"), (CK_BUTTON_DPAD_DOWN, "下"), (CK_BUTTON_DPAD_LEFT, "左"), (CK_BUTTON_DPAD_RIGHT, "右"),
 		(CK_BUTTON_L1, "L1"), (CK_BUTTON_R1, "R1"), (CK_BUTTON_L3, "L3"), (CK_BUTTON_R3, "R3"),
-		(CK_BUTTON_SHARE, "Create"), (CK_BUTTON_OPTIONS, "Options"), (CK_BUTTON_TOUCHPAD, "Touchpad"), (CK_BUTTON_PS, "PS"),
+		(CK_BUTTON_SHARE, "创建"), (CK_BUTTON_OPTIONS, "选项"), (CK_BUTTON_TOUCHPAD, "触摸板"), (CK_BUTTON_PS, "PS"),
 	]
 
 	private var pressedText: String {
 		var names = Self.buttonNames.filter { tester.isPressed($0.0) }.map(\.1)
-		if tester.screenClick && !tester.isPressed(CK_BUTTON_TOUCHPAD) { names.append("Touchpad (tap)") }
+		if tester.screenClick && !tester.isPressed(CK_BUTTON_TOUCHPAD) { names.append("触摸板（点按）") }
 		if tester.pad.l2 > 0 { names.append("L2") }
 		if tester.pad.r2 > 0 { names.append("R2") }
-		return names.isEmpty ? "None" : names.joined(separator: ", ")
+		return names.isEmpty ? "无" : names.joined(separator: ", ")
 	}
 
 	private var touchText: String {
 		let points = tester.touches.compactMap { $0 } + tester.screenTouches.sorted { $0.key < $1.key }.map(\.value)
-		guard !points.isEmpty else { return "None" }
+		guard !points.isEmpty else { return "无" }
 		return points.map { "\(Int(($0.x * 1919).rounded())), \(Int(($0.y * 1079).rounded()))" }.joined(separator: "  ·  ")
 	}
 
@@ -554,7 +554,7 @@ struct ControllerTestView: View {
 			}
 		}
 		.background(Color(.systemGroupedBackground))
-		.navigationTitle("Controller Test")
+		.navigationTitle("手柄测试")
 		.navigationBarTitleDisplayMode(.inline)
 		.onAppear {
 			onActiveChange?(true)
@@ -575,11 +575,11 @@ struct ControllerTestView: View {
 			onTap: { tester.screenTap(slot: $0) })
 			.frame(maxWidth: .infinity, maxHeight: .infinity)
 			.overlay(alignment: .bottomTrailing) {
-				Button("Recentre", systemImage: "scope") { tester.recentre() }
+				Button("回中", systemImage: "scope") { tester.recentre() }
 					.buttonStyle(.bordered)
 					.controlSize(.small)
 					.padding(12)
-					.accessibilityHint("Hold the controller the way you normally do, then tap to show it front-on")
+					.accessibilityHint("按平时的姿势握住手柄，再点一下让它正面朝前")
 			}
 	}
 
@@ -587,12 +587,12 @@ struct ControllerTestView: View {
 		Form {
 			Section {
 				LabeledContent("Pressed", value: pressedText)
-				LabeledContent("Touchpad", value: touchText)
-				LabeledContent("Left stick", value: Self.stick(tester.pad.left_x, tester.pad.left_y))
-				LabeledContent("Right stick", value: Self.stick(tester.pad.right_x, tester.pad.right_y))
+				LabeledContent("触摸板", value: touchText)
+				LabeledContent("左摇杆", value: Self.stick(tester.pad.left_x, tester.pad.left_y))
+				LabeledContent("右摇杆", value: Self.stick(tester.pad.right_x, tester.pad.right_y))
 				LabeledContent("L2 / R2", value: "\(Self.percent(tester.pad.l2)) / \(Self.percent(tester.pad.r2))")
 			} header: {
-				Text(tester.controllerName ?? "No controller")
+				Text(tester.controllerName ?? "无手柄")
 			} footer: {
 				Text("Buttons show as the PS5 sees them, mapped by position (the bottom face button is Cross). Select shows as Create, or Touchpad if Select button is touchpad click is on.")
 				Text("Touch the touchpad on screen to test touching the stream: drag to move a finger on it, tap to click it. Fingers on the controller's own touchpad show in orange.")
@@ -603,27 +603,27 @@ struct ControllerTestView: View {
 			}
 
 			Section {
-				AxisRow(label: "Pitch", value: tester.gyro.x * 180 / .pi, range: 360, format: "%+.0f°/s")
-				AxisRow(label: "Yaw", value: tester.gyro.y * 180 / .pi, range: 360, format: "%+.0f°/s")
-				AxisRow(label: "Roll", value: tester.gyro.z * 180 / .pi, range: 360, format: "%+.0f°/s")
-				AxisRow(label: "Accel X", value: tester.accel.x, range: 2, format: "%+.2f g")
-				AxisRow(label: "Accel Y", value: tester.accel.y, range: 2, format: "%+.2f g")
-				AxisRow(label: "Accel Z", value: tester.accel.z, range: 2, format: "%+.2f g")
+				AxisRow(label: "俯仰", value: tester.gyro.x * 180 / .pi, range: 360, format: "%+.0f°/s")
+				AxisRow(label: "偏航", value: tester.gyro.y * 180 / .pi, range: 360, format: "%+.0f°/s")
+				AxisRow(label: "横滚", value: tester.gyro.z * 180 / .pi, range: 360, format: "%+.0f°/s")
+				AxisRow(label: "X 轴加速度", value: tester.accel.x, range: 2, format: "%+.2f g")
+				AxisRow(label: "Y 轴加速度", value: tester.accel.y, range: 2, format: "%+.2f g")
+				AxisRow(label: "Z 轴加速度", value: tester.accel.z, range: 2, format: "%+.2f g")
 			} header: {
 				Text("Motion: \(tester.motionSource)")
 			} footer: {
-				Text("Held still and flat, the gyro should read near zero and Accel Y about +1 g.")
+				Text("平放不动时，陀螺仪应接近 0，Y 轴加速度约 +1 g。")
 				if let axes = tester.gravityAxes {
 					Text("This controller reports gravity on different axes from its gyro. Matched up by how it turns: \(axes).")
 				}
 			}
 
 			Section {
-				Button("Rumble left (heavy motor)") { tester.rumble(left: 255, right: 0) }
-				Button("Rumble right (light motor)") { tester.rumble(left: 0, right: 255) }
-				Button("Rumble both") { tester.rumble(left: 255, right: 255) }
-				Button("Haptics: low thud") { tester.haptics(hz: 60) }
-				Button("Haptics: high buzz") { tester.haptics(hz: 300) }
+				Button("左边震动（大马达）") { tester.rumble(left: 255, right: 0) }
+				Button("右边震动（小马达）") { tester.rumble(left: 0, right: 255) }
+				Button("左右同时震动") { tester.rumble(left: 255, right: 255) }
+				Button("触觉：低频") { tester.haptics(hz: 60) }
+				Button("触觉：高频") { tester.haptics(hz: 300) }
 			} header: {
 				Text("Rumble and haptics: \(tester.rumbleOn)")
 			} footer: {
@@ -631,7 +631,7 @@ struct ControllerTestView: View {
 			}
 
 			Section {
-				Picker("Effect", selection: Binding(get: { tester.triggerPreset }, set: { tester.setTriggers($0) })) {
+				Picker("效果", selection: Binding(get: { tester.triggerPreset }, set: { tester.setTriggers($0) })) {
 					ForEach(ControllerTester.TriggerPreset.allCases) { Text($0.label).tag($0) }
 				}
 			} header: {
@@ -655,14 +655,14 @@ struct ControllerTestView: View {
 						.accessibilityLabel(c.name)
 					}
 				}
-				Picker("Player", selection: Binding(get: { tester.player ?? 0 }, set: { tester.setPlayer($0) })) {
+				Picker("玩家", selection: Binding(get: { tester.player ?? 0 }, set: { tester.setPlayer($0) })) {
 					ForEach(1...4, id: \.self) { Text("\($0)").tag($0) }
 				}
 				.pickerStyle(.segmented)
 			} header: {
-				Text("Lightbar and player lights")
+				Text("灯条与玩家指示灯")
 			} footer: {
-				Text(tester.hasLight ? "Leaving this screen puts the lights back how they were." : "This controller has no lightbar iOS can change.")
+				Text(tester.hasLight ? "离开这一页后灯光会恢复原样。" : "这个手柄没有 iOS 能控制的灯条。")
 			}
 		}
 	}
@@ -700,7 +700,7 @@ struct ControllerTestLink<Content: View>: View {
 				ControllerTestView(onActiveChange: onActiveChange)
 					.toolbar {
 						ToolbarItem(placement: .confirmationAction) {
-							Button("Done") { open = false }
+							Button("完成") { open = false }
 						}
 					}
 			}

@@ -27,24 +27,24 @@ struct AddConsoleView: View {
 						.keyboardType(.numberPad)
 						.font(.body.monospaced())
 				} header: {
-					Text("Link code")
+					Text("链接码")
 				} footer: {
-					Text("On the PS5: Settings › System › Remote Play › Link Device.")
+					Text("PS5 上：设定 › 系统 › 远程游玩 › 链接设备。")
 				}
 
 				if let error {
 					Section { Text(error).foregroundStyle(.red) }
 				}
 			}
-			.navigationTitle("Add console")
+			.navigationTitle("添加主机")
 			.navigationBarTitleDisplayMode(.inline)
 			.toolbar {
-				ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+				ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
 				ToolbarItem(placement: .confirmationAction) {
 					if registering {
 						ProgressView()
 					} else {
-						Button("Link") { Task { await register() } }
+						Button("链接") { Task { await register() } }
 							.disabled(!canSubmit)
 					}
 				}
@@ -72,7 +72,7 @@ struct AddConsoleView: View {
 				if discovery.consoles.isEmpty {
 					HStack(spacing: 10) {
 						ProgressView()
-						Text("Looking for consoles…").foregroundStyle(.secondary)
+						Text("正在搜索主机…").foregroundStyle(.secondary)
 					}
 				}
 				ForEach(discovery.consoles) { console in
@@ -92,29 +92,29 @@ struct AddConsoleView: View {
 					}
 				}
 			} else {
-				TextField("IP address, e.g. 192.168.1.50", text: $manualHost)
+				TextField("IP 地址，例如 192.168.1.50", text: $manualHost)
 					.keyboardType(.numbersAndPunctuation)
 					.textInputAutocapitalization(.never)
 					.autocorrectionDisabled()
 				Toggle("PS5", isOn: $manualPS5)
 			}
-			Button(manualEntry ? "Search the network instead" : "Enter IP address manually") {
+			Button(manualEntry ? "改为搜索整个网络" : "手动输入 IP 地址") {
 				manualEntry.toggle()
 			}
 			.font(.callout)
 		} header: {
-			Text("Console")
+			Text("主机")
 		} footer: {
 			Text(manualEntry
-				? "Find it on the PS5 under Settings › System › System Software › Console Information."
-				: "The PS5 needs to be on, or in rest mode with Remote Play enabled, and on the same Wi-Fi.")
+				? "在 PS5 的 设定 › 系统 › 系统软件 › 主机信息 里能看到。"
+				: "PS5 要开着，或待机且已启用远程游玩，并且和手机在同一个 Wi-Fi。")
 		}
 	}
 
 	private func stateText(_ console: DiscoveredConsole) -> String {
 		switch console.state {
 		case .ready: "On"
-		case .standby: "Rest mode"
+		case .standby: "待机模式"
 		case .unknown: "Unknown"
 		}
 	}
@@ -139,9 +139,9 @@ struct AddConsoleView: View {
 				Button {
 					showingSignIn = true
 				} label: {
-					Label("Sign in to PSN", systemImage: "person.crop.circle")
+					Label("登录 PSN", systemImage: "person.crop.circle")
 				}
-				TextField("Or paste it, e.g. AbCdEfGhIjk=", text: $accountID)
+				TextField("或直接粘贴，例如 AbCdEfGhIjk=", text: $accountID)
 					.textInputAutocapitalization(.never)
 					.autocorrectionDisabled()
 					.font(.body.monospaced())
@@ -149,13 +149,13 @@ struct AddConsoleView: View {
 				HStack {
 					Text(accountID).font(.body.monospaced())
 					Spacer()
-					Button("Change") { editingAccountID = true }.font(.callout)
+					Button("更改") { editingAccountID = true }.font(.callout)
 				}
 			}
 		} header: {
 			Text("PSN account")
 		} footer: {
-			Text("Signing in only looks up your account ID, which the PS5 needs to link. Your password and login aren't stored.")
+			Text("登录只是为了查出账号 ID，PS5 配对时需要它。密码和登录信息不会被保存。")
 		}
 	}
 
